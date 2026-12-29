@@ -2,7 +2,11 @@
 
 A single-page guide to every gun, attachment and ammo type in the TaCZ gun packs of the DeceasedCraft modpack. Data: modpack 5.11.23.
 
-Open `index.html` in a browser. No server or install needed; the data is inlined in the page.
+Open `index.html` in a browser. No server or install needed; the data is inlined in the page. Keep the `models` folder next to it for the 3D view; without it the page shows the icons.
+
+## 3D view
+
+Drag to turn, pinch or use + and - to zoom (the wheel zooms after a click on the model), Reset to go back, Show icon for the flat picture. Guns, attachments and 18 of the 24 ammo types have a model.
 
 ## Lists
 
@@ -29,6 +33,7 @@ Open `index.html` in a browser. No server or install needed; the data is inlined
 | File | Purpose |
 |---|---|
 | `index.html` | The built page |
+| `models/` | 3D models, loaded one at a time when an item is opened |
 | `template.html` | Page source with a `__DATA__` placeholder |
 | `tacz.json` | Extracted data (guns, attachments, ammo, icons, pack version, enchantments) |
 | `data.json` | City Item Guide data used here, with ingredient icons |
@@ -37,4 +42,17 @@ Three ingredient icons in `data.json` come from other projects: fire charge from
 
 ## Credits
 
-Data and icons come from the DeceasedCraft modpack, its TaCZ gun packs and the DeceasedCraft City Item Guide. Made by naizu0209. This is an unofficial fan tool.
+Made by naizu0209. This is a free, unofficial fan tool. Data comes from the DeceasedCraft modpack, its TaCZ gun packs and the DeceasedCraft City Item Guide.
+
+The models, textures and icons of guns, attachments and ammo belong to the authors below. Each pack states the license [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): share with credit, no commercial use, no altered versions. Here the models are only converted and compressed for the web; their design is unchanged.
+
+| Pack | Authors |
+|---|---|
+| [TaCZ default pack](https://tacwiki.mcma.club/zh/) | TACZ Dev Team |
+| [BF1 (Apocalypse)](https://space.bilibili.com/5041875/dynamic) | Amethy, Rebel-D, Hidocmatn and others |
+| Suffuse | Suffuse GunSmoke Dev Team |
+| Rebel Gun Pack | DianDaoFish |
+| [GZ (The Division Park)](https://tacwiki.mcma.club/zh/) | youde79 |
+| [Gucci Attachments](https://space.bilibili.com/407541278) | Koei |
+
+If you are one of the authors and want something changed or removed, please open an issue.

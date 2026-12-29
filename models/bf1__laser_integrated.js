@@ -1,0 +1,1 @@
+M3D("bf1:laser_integrated",{"n":2,"ps":3.051850947599719e-05,"us":0.00015259254737998596,"tw":16,"th":16,"groups":[[],["lit"]],"slots":{},"d":"eNpjYICBmPcMAgwcYKwAJOHgt8H/escyBgZjYwaGtLSZkmd8Zkr+rwfJgERmSjIwnPGBsEEAxAaJgfggDOLDxCC6QKagskFyDAyMDAA0KheN","tex":"data:image/webp;base64,UklGRjYAAABXRUJQVlA4TCkAAAAvD8ADEIWatpGY4/IAnsDzp1WnPscIzD/BJE21HUOD/Ip8fE0RqOB1AQA="})
