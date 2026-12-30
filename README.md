@@ -26,6 +26,8 @@ Drag to turn, pinch or use + and - to zoom (the wheel zooms after a click on the
 
 The Range tab. It uses the build that is in Gunsmith, with its attachments, fire mode and dual wield, and opens straight into the range.
 
+Dual wield follows the TaCZ Dual Wield mod. Each hand has its own gun, rounds, reload and recoil: the left mouse button fires the left gun, the right button the right gun, and holding V aims the right gun while the left one is lowered. R reloads both guns when they hold the same number of rounds, otherwise the emptier one first. Hip spread is x1.5 (aiming x1.15), recoil x2.5 for pistols and SMGs and x2 for the double-barrels, and everything but pistols reloads in twice the time.
+
 Two boards hang on the wall beside the lane. The left one lists the main keys. The right one sets the distance, 5 to 120 m: look at a number and click it; this costs no ammo and does not count as a shot. "Leave range" on the same board goes back to the tab you came from.
 
 When the page is opened from a web site, a bar shows how much is still to download (about 1.2 MB the first time, about 0.25 MB for each new gun). If the download stops, use Try again.
@@ -43,7 +45,7 @@ When the page is opened from a web site, a bar shows how much is still to downlo
 
 The range is built from square blocks: a covered stand, a gravel lane with a white line every 10 blocks (yellow at 50 and 100), concrete walls and a sandbag backstop at 125 blocks. 1 m is 1 block.
 
-A wooden fence closes the doorway of the stand. Every distance, on the board and on the signs, counts from 0 m right up against it. You start 6 m behind it, where both boards are in view, so "Distance" in the figures, which is your real distance to the dummy, first reads 6 m more. The fence is one block high for walking, so a jump clears it; in Minecraft a fence counts as one and a half. Bullets pass through it, as TaCZ sets for fences.
+A steel fence with a timber top closes the doorway of the stand. Every distance, on the board and on the signs, counts from 0 m right up against it. You start 6 m behind it, where both boards are in view, so "Distance" in the figures, which is your real distance to the dummy, first reads 6 m more. The fence is one block high for walking, so a jump clears it; in Minecraft a fence counts as one and a half. Bullets pass through it, as TaCZ sets for fences.
 
 Running is 5.6 m/s against 4.3 m/s walking. Aiming, reloading and firing hold it back, and the gun fires only after its own sprint delay. Ctrl, the run key of the game, is not used because Ctrl and W together close a browser tab. Ten guns of `bf1` have no running clip.
 Bullets stop at blocks and leave a hole. The white steel targets are the target block of TaCZ: they fall when hit and stand up after 5 seconds. Only hits on the dummy count in the figures. The dummy wears no armor.
