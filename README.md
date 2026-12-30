@@ -18,7 +18,7 @@ Drag to turn, pinch or use + and - to zoom (the wheel zooms after a click on the
 - Three builds, kept in this browser after you close the page. An empty one starts as a copy of the open build.
 - Delete empties the open build; press it twice. It is hidden while there is only one build.
 - Export gives the open build as a code (gun, parts, enchantments, fire mode, dual wield) to keep or send. Import reads such a code, also from the middle of a message, into the first empty build. With all three in use it replaces the open one. A code that was cut off is refused, and parts missing from this version are left out with a note.
-- Suggest parts: fills the slots for one goal (all-round, DPS, recoil, aim time, hipfire, magazine, range, suppressor). It uses craftable parts unless "Include uncraftable" is on, and never changes the scope.
+- Suggest parts: fills the slots for one goal (all-round, DPS, recoil, aim time, hipfire, magazine, range, suppressor). It uses craftable parts unless "Show uncraftable" is on, and never changes the scope.
 - When you choose a part, Sort by shows what each one does to this build.
 - Materials adds up the gun and its parts.
 
