@@ -39,7 +39,8 @@ h3{font-size:17px;font-weight:700;line-height:1.2;margin-bottom:12px}
 .tabs button[aria-selected="true"]{background:var(--on-crate);color:#1d2122;padding-bottom:0}
 .tabs small{font-size:14px;font-weight:400;opacity:.8;margin-left:6px}
 .tabs .ti{display:none;width:64px;height:48px;margin:0 8px 0 -8px;object-fit:cover;image-rendering:pixelated;filter:brightness(1.3) drop-shadow(0 2px 1px #0007)}.tabs [aria-selected="true"] .ti{filter:drop-shadow(0 2px 1px #0004)}
-#tab-atts .ti{height:56px;margin-block:-4px;object-position:0 -5px}#tab-ammo .ti{image-rendering:auto}
+#tab-atts .ti{width:52px;height:44px;object-position:0 -4px}#tab-ammo .ti{image-rendering:auto}
+#tab-range .ti{object-fit:contain}
 @media (min-width:1120px){.tabs .ti{display:block}}
 @media (min-width:1000px) and (max-width:1239px){.hero .ttl{grid-template-columns:minmax(0,1fr)!important}.hero .acts{grid-row:4!important;justify-self:start;margin-top:8px}}
 .ver{margin-left:auto;align-self:center;text-align:right;font-size:14px;line-height:1.2;color:var(--on-crate-2);padding-bottom:3px}.by+.ver{margin-left:0;padding-left:20px;border-left:1px solid #ffffff2e}@media (max-width:899px){.by{display:none}.by+.ver{margin-left:auto;padding-left:0;border:0}}.ver b{display:block;font-size:18px;font-weight:700;color:var(--on-crate)}
@@ -410,7 +411,7 @@ html:has(#rg:not([hidden])){overflow:hidden}
     <button role="tab" id="tab-atts" data-tab="atts" aria-selected="false">Attachments</button>
     <button role="tab" id="tab-ammo" data-tab="ammo" aria-selected="false">Ammo</button>
     <button role="tab" id="tab-sim" data-tab="sim" aria-selected="false">Gunsmith</button>
-    <button role="tab" id="tab-range" aria-selected="false" aria-haspopup="dialog" title="Shoot the build that is in Gunsmith"><img class="ti" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAwCAYAAAChS3wfAAAMYklEQVR42uWabbBdZXXHf8+zX865SeQ1XBDaaAfoBCKlqVbqlVACpYJpJcQqIAzSNxQo4JTKh3502unL8AGraYtQhkqJgilowFJ5S8CRojJSZXiHIVRIIAp5OffsvZ/X1Q/Pcw4XWjrk3uSi0z1zZ87Z9+y9n7XWf631/69nw//zQ83Xg6aWTsobz+1wC9709489u1n93DvgrRr96DPPAQEoWHbEL82rM9TeNvzys36dnUPLlbc8/QaDR0cENODy9wroxp+XHXHEXnWE2lvGX3jGcjrrEYGrvvHs/2I4gAcKQDICKsAANTAAyrxExbIjjtorTlB7I+oXrVlOCMLfrH/qTaI+Ml6yAzTQ5s8xO6BL36UF1SOaAccsO26Po0HtSeM/+eH3oFC01nP1Hc+/ieEzYe/ZddKxABgRqrya/e79EYRdUBTgPCIRVRRQFNhhw/Jjp/aYE8o9hYALPnIsAjgfEZH/I+olg5OPwUWh1gorQq0UtYIuCl4Ev/JXaEJEgHfd/xBiGqJ1oBx1XfHQD77N+35txc9GCkwtnZTzTnsPCogiRIG1tz83o7Lr8WOmT15GoWDgI1opCgUuCj2tGYZIXyu8yBgfXUz3A3j3xu+AgPcepRQhBJYfOzVnFOg9Af3tA0OIws5py9rbZ0ZdsvHCjpOOpouCzRaJCEHAC0yHgBehiSnqJgpNiDgRlAKt4MkTP0CMgaZpGA6HNE0DwNGHv1ve1hQ490PLGLSWEIWy1DOgb3MxM7y6cjlehL7WGEkR9yIEEQ6977sznFUSuyGbT1lBX2ucCHGGo5486XgOv3MTbWsoy5IHHryXqd846e1Jgamlk3L6CUeysFexY9qgtOLGTVt49JmnM/QF6PPKyqPHMFMK2iBoBQdv+kH6nfj0j4wUsQ5jDCLCS6tORgAvgkJhYkLEYV//d8qyQClF0zSceMJps06FOSGgLgsa41k0UfHqwOSzo7yvAHAiFKOHKcU773soF8McdVXmawCX8rsoknHvuvvbiAibTzkBL8lxQYQYI1BgraUs5wZiPZfcf3XQ0RiPj8L6B14euSXD3/CTE49igdZopQiScvvcZUdz0P5LOGj/Q8AaxLYQAmZ6mhgDIpGqLPHeYYwlxkjIXSWK4ETYesaH2TUYEGOkbbs51YJZu+8jK46ksx7rAkM1k+z4fNtIACKptVVaccC37ofl750BoYpnjn8/hYJCKboYEYFDN9xJCJ66rug6z4Hrb2fLmlVESShqY2T/bG5RFNyz8ZucvHLV/HaBV3Z1FFpTFopCj9KvzXD2/HTle+kpRRtSETtw44OoQnPDww/x+GMP8/hjD/PcivfT0wovKbplRspLp3+IECIxd4yyLDn4a7cRROiiUCnFljNX433AOYe1dv5SYAR/HyLTrWPQOtbdt3UG/DWgU/XOBcyL5KIIqihYvHgfdn78NEwmPqUCOzJOK9oQeWHNKkIIWJvSwFpLqRUir/22M4YY47gOzCYNZo0ApcD6QFXOuIUMIAzG7cXEiAKW3P89xFiCczhjeWrlVK7s0ISYqjtQKfjc9o7femIbpzyxjRdXn4bznqZp6ff7HHDjv6LVa4sOPhBjZDCYnl8e8L6jD8WH5OxgQ87/R1KUdaK8TiBKIjFmenpMj0MI1EoRAVEQIhx1/RQISBD4vU3j57QhEnxAa421lqqqsJlCBxHKsqAzhqIo+PptN7H6d8+cnxpgXMDYQGc9vSo1ObFtEjlKEU1Lm1ldG1LbEolordBa00ZhGCJNiBx17QewXaBpHFGEa9etGNeIlGohp4IjhEChYBgiMdNiAOvc+PO8IEAr6NUl063F+TimtiovQvd6uaCltqW1TiQnCs45KqUy7QGlFXWlMTYgUQhReP6M38ZEQYC6qjDWUvdqJEa8pI4hCN6HdH1djdvhvDggRMH6gAA7h4kAaa2JOVIAXYzUSo2dU5YFbdvR6/UYhuS0IML0tB07wbqIsZEuG68B5xIzNMZQ5xQIIvS0ous66l5N23T0+735c4BCMd06FvRKRjQvxkgIiQL36h6K1N4E6LoOUJnBQaVVgrAInz7vO3xryw4Anr1rFY9d8j16WuFG0jiE/ETGzlUK2ihM9mqc8yitsM7NHw945JmXERGsj4Tcq49ZdhzWOmIU2q5DkLHQUEqhtaKqSrrO4EUwMam91933ou9Sjuhups7eeWIMFGUx1gVRoFKK4bBBK4Wzjk+cef78EiFjA8Z6Ovta8en3+yilsNbhYtLzAC+efmoWLi1KKQ675d/wAj2tuXhROS56WqVYjwYjh61bn3O8pm1a/uuTZ6c2mHlDjJHOGKqqnD8i9MAT28aqq9CaYec5Zkmd0yDQdV1atE4LjSK0IWKMGbdBay2H3Pg1YkbA46efwtOrT8HlOYAGFl/zZULuAE3TUtc1CuhCQoCNKb9EyGkyuxHZrBFQFGn2N2qLABKFXq+Hs47JW++gDZGYc/bHa34HYy0hhrFhB3/lFkqlKFUiTqnCwyH//BWKQuN9wHuPd57N5501zn8vwuQXrqaqKwqdkDXvA5Hnt+zggP0W0qsLfG6Fy3/1gzzw4L30+z2MMQSgHEVJhB+ftYbD1q2nriuKosD7wEE33IzznqIokrprWmIUjLGUZUFRlLx00Xk4SRrAZ81QlSWDwTRKKS684NL5lcOjNAhRiPnvyEN0hrgnxogxliXrNyCkfC0U1DotvOvSwMMYg7GWQhc0TZsKXtYNVVlijOUvzzqLs599lfOf284wREqlmFx7DSZrhKIo5jQhntNMUETwISY1mAu6MRbnUkSDD4nQZAEjAps/vpoXzvkYUYRevzdWdL26JsQ0UW6aliiRbRf+0evTTilsRoefgZq3bSo8tXRSFi7s54KoiCK8sF1z5z0b0rBHpxb10jkfo83CSGcjYp4RHHLdjallKkXXJbLz4h+cm/hDJj0r7tgIwMZTT+QX134poy4V1ksvvnxOk2G1J6bCExM9dHbA1p0JknfdcxudMWilUQo2n/3RNPbMFBkSmamVwuQo6swcQ+71IxE94gsHX7UW5zxa69fl/lwcMKcUGNUC6wPGBZyPLF6YGNn0cIiIUBRpX+Cgf/oXSqXG4/AuStoQixGlFE6SoW1MncPPIElBhHf+3T8C6Xql1Zj7z3VfYI9tjRVVhQ8xM0DFTtPj1g1fHRepMZVVsPX3z0Ek6YVR5IOkPYOeTtPfrLY58MrP0+/3aJqWECITE326ruMzl3x2j2yN7dG9QVUUoBTWB4ZuAoBbN3w1V/dIVVUEH8bT3BgjWy44HxdH1DcRnIOu+nt0nv6MiNPICUVRcOnFl6c9xKp5HTF72x0wOroAgmDiwvG5dTddP9bsI7oMkrpFiDjnUCoJpqqqIFPdKIK1Se//6WVXjO93xUd/mS9t+M+33wFTSyflc3+4gtZ4Wuu56ubvj52gtSLEOHbEupuux1qbuH2boil5tlfX1Xjfb6Tzu9aMnTSK+jWXHceOacOuoWHYea775g/n5AS1p1+BeeMxsBEEgl40PnfNdWvRWqOVpjMmq0WNMRZyS9Ra45zjsj/5s/F1+1XNW9Io8+aAGy4/SXp12h2aqEs656mLgqrUWB/44oZHeCvvCF1z3dqkIJ3jM5d89n/8/8/XHM6+CyqmO5+4hFaEIPgY2XdhzXTr+MTf3jP/DvjCp4+XXqVpTJoNdi4wURdpA0MrGuOpSk2hFV+++0l25y2xy05bgnFp6mxcZEEv3XfQWhb2K6pCs3No2WdBxaB1XH7tf6h53xxdeewvUJWamEdYVaHROr0kESNjJIiAj+mdgKrUWBdQSqGUyg5Ls8CqSPJ6oi4wPlIVCh+EslBJd0ii33UexVeFxoWI85FNP3pxVmkwp53FjT98gZ/3o5xt9P/6Uyfy/LZd9KuCl7c3rLvr0d2OwNTSSVn9wcMxLvDTXR3ff+Klt3yPqaWT8lef+k12DS2NcfxkRwsgu7uGWVPhRRMV+y9KGsDH2b+kMdErCVFmlYuFVpSFSiknMn97g3/xxyfw1AvbGTSWra8Mufmex2bdhvpVgQ+p9e2uDrniHzax36I++7+jz2GLF3Heqce8pdY85xTYd0HN1leS2HnHgnpOYuqBJ7Yxt5c0UhFujadfl3sXAVNLJ+XKi1aybUdLXWp8EK7+xsNzpqNzceAln7+bBf2SqtQs3re/2yjY7RTQWuFDpFcVGOf5WTj2WdDLdUThwu5NiP4bKmvwuv/u7TgAAAAASUVORK5CYII=">Range</button>
+    <button role="tab" id="tab-range" aria-selected="false" aria-haspopup="dialog" title="Shoot the build that is in Gunsmith"><img class="ti" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABrElEQVR4nO2ZPWvCUBSG3xyi0FqXYg04Fn9E8Qe4urv7MwTX0rHgBw7d3BVcXIuQqWlXF4fQWDXtEl1cdDuewSCapOX2+kwPcj0Rzsu9J1fgwoVIGIgJx3G2x9Z0Oh32drsdy7MJikNQHDOuQpZlsafTaXbXddnX6zXihqA4BMUxkyi62WzwWxAUh6A4RpQv+76/PSU28/mcvdvtsjebTUPbDhB024X8kNgEjQb70vfZ73I5dkusqdVqsuz23Dgp3wGCbhFyxWxz3Wqx50sl9my5zH41GrEvRIS8SoU9CAJo2wGCzrPQUuw2MjZ2tcr+0Ovt1w8GiBuC4hB0i5DneexFcUhlxG4jYyM/D2M2m0HbDhB0i1ChUGDPioPpS85CIbtNpl5nfx+PT330/+wAQeddyBJ3QTJO2ZC3sCQgKA5B51nIcRz2VCp1dP1kMjk4Qq9WK307QND5Xmg4HB78U2M6nR592+r3++y2bV/uhZTFSKLo2+sjR+v5aT9avww+Yn8eQXEIimMmUfTT+2Zf/Jx/SGnRAYLimEkULd7vx+z87Q2ShKA49Nc/ICo7/2+CH7D5hRUAAAAASUVORK5CYII=">Range</button>
   </div>
   <span class="ver by">Made by <b>naizu0209</b></span><span class="ver">Modpack <b id="packVer"></b></span>
 </header>
@@ -514,6 +515,7 @@ const nameOf = id => NAMES[id] || prettyId(id);
 // TaCZ: "damage" is per shot; each pellet deals damage / bullet_amount.
 if (D.meta && D.meta.pack) document.getElementById('packVer').textContent = D.meta.pack.replace(/^DeceasedCraft /, '');
 for (const g of D.guns) if (g.damage != null && g.falloff && g.falloff.length) g.damage = g.falloff[0][1];   // the game uses the first step of the distance table, not the plain figure
+for (const g of D.guns) if (g.type === 'rpg') g.recipe = null;
 const GUNS = D.guns.map(g => ({...g,
   perPellet: g.damage != null ? g.damage / (g.pellets || 1) : null,
   hay: [g.name, g.id, g.ammoName, g.ammo, g.type, GTYPE[g.type], g.desc, ...(g.recipe ? g.recipe.mats.map(m => prettyId(m.id) + ' ' + m.id) : [])].join(' ').toLowerCase()
@@ -923,14 +925,14 @@ const V3 = (() => {
   }
   function init() {
     cv = document.createElement('canvas'); cv.className = 'v3cv'; cv.tabIndex = 0; cv.setAttribute('role', 'img');
-    gl = cv.getContext('webgl', {antialias: true, alpha: true}); if (!gl) { dead = true; return; }
+    gl = cv.getContext('webgl', {antialias: true, alpha: true, stencil: true}); if (!gl) { dead = true; return; }
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
     pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec3 p,n;attribute vec3 t;uniform mat4 V,M;uniform mat3 R;varying vec3 N;varying vec3 T;void main(){N=R*(M*vec4(n,0.)).xyz;T=t;gl_Position=V*M*vec4(p,1.);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D S;varying vec3 N;varying vec3 T;void main(){vec4 c=texture2D(S,T.xy);if(c.a<.1)discard;vec3 n=normalize(N);float l=.62+.55*max(dot(n,normalize(vec3(.15,.85,.5))),0.)+.2*max(dot(n,normalize(vec3(-.6,.1,.8))),0.);gl_FragColor=vec4(min(c.rgb*mix(l*1.12,1.25,T.z)+.012,1.),1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D S;uniform float U;varying vec3 N;varying vec3 T;void main(){vec4 c=texture2D(S,T.xy);if(U>1.5){gl_FragColor=vec4(0.);return;}if(U>.5){if(c.a<.02)discard;gl_FragColor=c;return;}if(c.a<.1)discard;vec3 n=normalize(N);float l=.62+.55*max(dot(n,normalize(vec3(.15,.85,.5))),0.)+.2*max(dot(n,normalize(vec3(-.6,.1,.8))),0.);gl_FragColor=vec4(min(c.rgb*mix(l*1.12,1.25,T.z)+.012,1.),1.);}'));
     gl.linkProgram(pr); gl.useProgram(pr);
     for (const k of ['p', 'n', 't']) { loc[k] = gl.getAttribLocation(pr, k); gl.enableVertexAttribArray(loc[k]); }
-    for (const k of ['V', 'M', 'R']) loc[k] = gl.getUniformLocation(pr, k);
+    for (const k of ['V', 'M', 'R', 'U']) loc[k] = gl.getUniformLocation(pr, k);
     gl.enable(gl.DEPTH_TEST);
     cv.addEventListener('webglcontextlost', () => { dead = true; if (cur) show(cur.host, cur.id, cur.att); });
     new ResizeObserver(() => draw()).observe(cv);
@@ -966,7 +968,7 @@ const V3 = (() => {
   const IDENT = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
   function build(gun, att, extra) {
     const list = [{m: gun, x: IDENT, parts: gun.parts.filter(p => p.n && shown(p.rules, att))}];
-    for (const [s, m] of extra) if (gun.slots[s]) list.push({m, x: gun.slots[s], parts: m.parts.filter(p => p.n && shown(p.rules, {}))});
+    for (const [s, m] of extra) if (gun.slots[s]) list.push({m, s, x: gun.slots[s], parts: m.parts.filter(p => p.n && shown(p.rules, {}))});
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
     for (const {m, x, parts} of list) for (const p of parts) for (let i = p.from; i < p.from + p.n; i++) for (let k = 0, v = m.v, o = i * 9; k < 3; k++) { const c = x[k * 4] * v[o] + x[k * 4 + 1] * v[o + 1] + x[k * 4 + 2] * v[o + 2] + x[k * 4 + 3]; if (c < lo[k]) lo[k] = c; if (c > hi[k]) hi[k] = c; }
     const marks = {}; for (const s of SLOTS) if (gun.slots[s]) marks[s] = [3, 7, 11].map(k => gun.slots[s][k]);
@@ -993,6 +995,39 @@ const V3 = (() => {
     if (cv && cur) { cur.host.style.paddingLeft = l + 'px'; cur.host.style.paddingRight = r + 'px'; draw(); }
   }
   const draw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
+  // the lens file is the range's, fetched the first time a sight is looked at; this keeps its own copy of the packed data
+  let lensData = null; const lenses = {};
+  const lensFile = () => lensData = lensData || new Promise(ok => {
+    const before = window.RGLENS, s = document.createElement('script'), done = () => { s.remove(); window.RGLENS = before; };
+    window.RGLENS = o => { ok(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, {...v}]))); if (before) before(o); };
+    s.src = 'range/lens.js'; s.onload = done; s.onerror = () => { done(); lensData = null; ok({}); }; document.head.append(s);
+  });
+  async function glass(id, me) {
+    if (!(ATT_BY_ID[id] && ATT_BY_ID[id].type === 'scope')) return;
+    const all = await lensFile(); if (!all[id]) return;
+    const L = await (lenses[id] = lenses[id] || unpack({...all[id]})); if (me !== seq || !fit) return;
+    (fit.list.find(q => q.s === 'scope') || fit.list[0]).lens = L; draw();
+  }
+  // the marks only show through the eyepiece, so: cut its shape into the stencil, then lay the marks over what is inside it
+  function reticle(R) {
+    const e = fit.list.find(q => q.lens); if (!e) return; const L = e.lens, x = e.x;
+    if (R[2][0] * x[2] + R[2][1] * x[6] + R[2][2] * x[10] <= .15) return;
+    if (!L.buf) { L.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bufferData(gl.ARRAY_BUFFER, L.v, gl.STATIC_DRAW); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, L.buf); gl.bindTexture(gl.TEXTURE_2D, e.m.gt);
+    gl.vertexAttribPointer(loc.p, 3, gl.FLOAT, false, 36, 0); gl.vertexAttribPointer(loc.n, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(loc.t, 3, gl.FLOAT, false, 36, 24);
+    const M = gl.uniformMatrix4fv.bind(gl, loc.M, false), plain = [x[0], x[4], x[8], 0, x[1], x[5], x[9], 0, x[2], x[6], x[10], 0, x[3], x[7], x[11], 1];
+    const draw1 = p => gl.drawArrays(gl.TRIANGLES, p.from, p.n), of = (c, no) => L.parts.filter(p => p.n && p.rules[0] && p.rules[0][0] === c && (no == null || p.rules[0].replace(/\D/g, '') === no));
+    const box = list => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of list) for (let i = p.from * 9; i < (p.from + p.n) * 9; i += 9) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], L.v[i + j]); hi[j] = Math.max(hi[j], L.v[i + j]); } return {c: lo.map((v, j) => (v + hi[j]) / 2), w: Math.max(hi[0] - lo[0], hi[1] - lo[1])}; };
+    // the game keeps the marks far in front, to look endlessly distant; here they are brought back into the eyepiece and fitted to it
+    const onto = (d, o) => { const k = Math.min(1, o.w / d.w), a = o.c[0] - k * d.c[0], b = o.c[1] - k * d.c[1], c = o.c[2];
+      return [x[0] * k, x[4] * k, x[8] * k, 0, x[1] * k, x[5] * k, x[9] * k, 0, 0, 0, 0, 0, x[0] * a + x[1] * b + x[2] * c + x[3], x[4] * a + x[5] * b + x[6] * c + x[7], x[8] * a + x[9] * b + x[10] * c + x[11], 1]; };
+    gl.enable(gl.STENCIL_TEST); gl.clear(gl.STENCIL_BUFFER_BIT); gl.colorMask(false, false, false, false); gl.depthMask(false);
+    gl.stencilFunc(gl.ALWAYS, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE); gl.uniform1f(loc.U, 2); gl.depthFunc(gl.LEQUAL); M(plain); of('o').forEach(draw1); gl.depthFunc(gl.LESS);
+    gl.colorMask(true, true, true, true); gl.stencilFunc(gl.EQUAL, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP); gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(loc.U, 1);
+    for (const no of new Set(of('o').map(p => p.rules[0].replace(/\D/g, '')))) { const marks = of('d', no); if (marks.length) { M(onto(box(marks), box(of('o', no)))); marks.forEach(draw1); } }
+    gl.uniform1f(loc.U, 0); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.STENCIL_TEST);
+  }
   function paint() {
     const W = cv.clientWidth, H = cv.clientHeight; if (!fit || !W || !H) return;
     const k = Math.min(3, Math.max(2, devicePixelRatio || 1)); if (cv.width !== Math.round(W * k) || cv.height !== Math.round(H * k)) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); }
@@ -1011,6 +1046,7 @@ const V3 = (() => {
       gl.uniformMatrix4fv(loc.M, false, [x[0], x[4], x[8], 0, x[1], x[5], x[9], 0, x[2], x[6], x[10], 0, x[3], x[7], x[11], 1]);
       for (const p of parts) gl.drawArrays(gl.TRIANGLES, p.from, p.n);
     }
+    reticle(R);
     const out = {}; for (const s in fit.marks) { const m = fit.marks[s], [x, y, w] = [0, 1, 3].map(k => V[k] * m[0] + V[4 + k] * m[1] + V[8 + k] * m[2] + V[12 + k]); if (w > 0) out[s] = [(x / w + 1) / 2 * W, (1 - y / w) / 2 * H]; }
     if (api.onframe && cur) api.onframe(cur.host, out);
   }
@@ -1028,7 +1064,7 @@ const V3 = (() => {
     try {
       const ex = SLOTS.filter(s => att[s] && HAS.has(att[s])), [gun, ...rest] = await Promise.all([load(id), ...ex.map(s => load(att[s]).catch(() => null))]);
       if (me !== seq) return;
-      build(gun, att, ex.map((s, i) => [s, rest[i]]).filter(x => x[1])); touch([id, ...ex.map(s => att[s])]);
+      build(gun, att, ex.map((s, i) => [s, rest[i]]).filter(x => x[1])); glass(ex.includes('scope') ? att.scope : id, me); touch([id, ...ex.map(s => att[s])]);
       if (cv.parentNode !== host) host.append(cv);
       cv.setAttribute('aria-label', '3D view, drag or use the arrow keys to turn'); host.classList.add('is3d'); draw();
     } catch (e) { if (me === seq) { host.classList.remove('is3d'); cv.remove(); if (api.onframe) api.onframe(host, null); bar.innerHTML = '<span class="v3no">3D model not found, keep the models folder next to this page</span>'; } }
@@ -2111,14 +2147,14 @@ const RG = (() => {
   const wood = (x, k, dark) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) x.drawImage(BASE.img[k], i * 128, j * 128, 128, 128); if (dark) { x.fillStyle = dark; x.fillRect(0, 0, 256, 384); } };
   function board(name, f) { const b = BD[+name[2]], c = canvas(1024, 1024, x => { x.scale(1024 / b.w, 1024 / b.h); x.font = '16px MCRange'; x.textBaseline = 'alphabetic'; f(x); }); if (tex[name]) gl.deleteTexture(tex[name]); texture(name, c, {mip: 1, smooth: 1}); }
   const KEYS2 = () => KEYS.flatMap(k => touch ? k[0] === '*fire' ? [['*fire', 'Fire both guns']] : k[0] === '*aim' ? [['*aim', 'Aim right gun']] : [k] : k[0] === 'Left' ? [['Left', 'Fire left gun']] : k[0] === 'Right' ? [['Right', 'Fire right gun']] : k[0] === 'V' ? [['V', 'Hold: aim right']] : [k]);
-  const drawKeys = () => board('bd0', x => { wood(x, 'plank', '#ffe9b859'); x.fillStyle = '#000'; x.textAlign = 'center'; x.fillText('Controls', 112, 22); const list = S && S.two ? KEYS2() : KEYS, wide = i => Math.max(...list.filter(q => q[1]).map(q => i === 0 && q[0][0] === '*' ? 16 : x.measureText(q[i]).width)), a = wide(0), at = Math.max(6, (224 - a - 10 - wide(1)) / 2) + a, gap = Math.min(18, (BD[0].h - 58) / (list.length - 1));
-    list.forEach(([k, v], i) => { const y = 44 + i * gap; x.fillStyle = '#6a0000'; if (!v) { x.textAlign = 'center'; x.fillText(k, 112, y); return; } if (k[0] === '*') { x.save(); x.translate(at - 16, y - 14); x.scale(.5, .5); x.fill(new Path2D($('rgTouch').querySelector(`[data-t=${k.slice(1)}] path`).getAttribute('d'))); x.restore(); } else { x.textAlign = 'right'; x.fillText(k, at, y); } x.textAlign = 'left'; x.fillStyle = '#000'; x.fillText(v, at + 10, y); }); });
+  const drawKeys = () => board('bd0', x => { wood(x, 'plank'); x.fillStyle = '#000'; x.textAlign = 'center'; x.fillText('Controls', 112, 22); const list = S && S.two ? KEYS2() : KEYS, wide = i => Math.max(...list.filter(q => q[1]).map(q => i === 0 && q[0][0] === '*' ? 16 : x.measureText(q[i]).width)), a = wide(0), at = Math.max(6, (224 - a - 10 - wide(1)) / 2) + a, gap = Math.min(18, (BD[0].h - 58) / (list.length - 1));
+    list.forEach(([k, v], i) => { const y = 44 + i * gap; x.fillStyle = '#400000'; if (!v) { x.textAlign = 'center'; x.fillText(k, 112, y); return; } if (k[0] === '*') { x.save(); x.translate(at - 16, y - 14); x.scale(.5, .5); x.fill(new Path2D($('rgTouch').querySelector(`[data-t=${k.slice(1)}] path`).getAttribute('d'))); x.restore(); } else { x.textAlign = 'right'; x.fillText(k, at, y); } x.textAlign = 'left'; x.fillStyle = '#000'; x.fillText(v, at + 10, y); }); });
   let drawn = '';
   function drawSteps() {   // the one you look at has a white edge; at either end the button goes dim
     const key = SIM.range + ' ' + (S && S.over ? S.over.t : ''); if (key === drawn) return; drawn = key;
     board('bd1', x => {
       const plate = (b, edge, dark) => { x.fillStyle = edge; x.fillRect(b.x, b.y, b.w, b.h); x.drawImage(BASE.img['b:spruce'], 0, 0, 16, Math.min(16, 16 * b.h / b.w), b.x + 3, b.y + 3, b.w - 6, b.h - 6); x.fillStyle = dark; x.fillRect(b.x + 3, b.y + 3, b.w - 6, b.h - 6); };
-      wood(x, 'plank', '#ffe9b859'); x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText('Distance', 97, 24);
+      wood(x, 'plank'); x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText('Distance', 97, 24);
       plate({x: 8, y: 36, w: 176, h: 50}, '#2b1d0e', '#0005'); x.fillStyle = '#fff'; x.font = '40px MCRange'; x.fillText(SIM.range + ' m', 98, 76); x.font = '16px MCRange';
       for (const b of TILES) {
         plate(b, S && S.over === b ? '#fff' : '#2b1d0e', '#0005'); const cx = b.x + b.w / 2, cy = b.y + b.h / 2; x.fillStyle = next(b.d) === SIM.range ? '#fff4' : '#fff';
@@ -2159,7 +2195,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     for (const k in I) if (k.startsWith('b:')) texture(k, I[k], {mip: k !== 'b:plate'});
     for (const k in I) if (k.startsWith('f:')) texture(k, I[k], {smooth: 1}); texture('white', canvas(1, 1, x => { x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1); }));
     // the range, a sign every 10 blocks, the game's cloud map
-    const pl = [], sign = m => canvas(256, 128, x => { x.scale(4, 4); for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) x.drawImage(I.plank, i * 16, j * 16); x.fillStyle = '#000'; x.font = '16px MCRange'; x.textAlign = 'center'; x.fillText(m + ' m', 32, 22); });
+    const pl = [], sign = m => canvas(256, 128, x => { x.scale(4, 4); x.drawImage(I.plank, 0, 0, 64, 64); x.fillStyle = '#000'; x.font = '16px MCRange'; x.textAlign = 'center'; x.fillText(m + ' m', 32, 22); });
     world = build(); geo.plateUp = buffer(BASE.plate.up); geo.plateBase = buffer(BASE.plate.base);
     for (let m = 10; m <= 120; m += 10) {
       texture('n' + m, sign(m), {mip: 1});
