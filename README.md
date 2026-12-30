@@ -11,6 +11,7 @@ Drag to turn, pinch or use + and - to zoom (the wheel zooms after a click on the
 ## Lists
 
 - Dual wield: the button on the Guns tab keeps only the guns that can be held in pairs and shows their figures with one in each hand.
+- Include dual wield: with this button on the Guns tab, guns that can be held in pairs show their figures with one in each hand.
 - Star: open an item and press the star. The star button above the list shows only those, and starred guns come first when you choose a gun in the Gunsmith.
 - RPM is the real pace, with the bolt or pump included. Reload is from empty to ready.
 
@@ -57,7 +58,7 @@ On phones the range is played sideways. Android browsers go full screen and turn
 
 Damage, fire rate, burst rhythm, spread, recoil, reload times and animations come from the TaCZ gun packs of the modpack; the wobble and the damage numbers of the dummy follow the dummy mod of the modpack.
 
-The blocks, the sandbag dummy, the arms, the lettering, the footsteps, impacts and explosions are drawn and computed for this page. Nothing in `range` is taken from Minecraft. The Suffuse pack credits its sounds to others, so its 46 guns use computed sounds here, timed by the animations of the guns.
+The blocks, the sandbag dummy, the arms, the lettering, the footsteps, impacts and explosions are drawn and computed for this page. Nothing in `range` is taken from Minecraft. The gun sounds are the ones in the gun packs, under the same license as the rest of each pack.
 
 ## Damage and DPS
 
@@ -93,6 +94,6 @@ The models, textures and icons of guns, attachments and ammo belong to the autho
 | [GZ (The Division Park)](https://tacwiki.mcma.club/zh/) | youde79 |
 | [Gucci Attachments](https://space.bilibili.com/407541278) | Koei |
 
-The shooting range also uses the animations of these packs, the sounds of all but Suffuse, and the muzzle flashes, crosshair and steel target of TaCZ and its packs.
+The shooting range also uses the animations of these packs, their sounds, and the muzzle flashes, crosshair and steel target of TaCZ and its packs.
 
 If you are one of the authors and want something changed or removed, please open an issue.

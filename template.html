@@ -79,6 +79,9 @@ h3{font-size:17px;font-weight:700;line-height:1.2;margin-bottom:12px}
 .tile .ico{width:128px;height:128px}
 .tile .nm{overflow-wrap:anywhere;hyphens:auto;line-height:1.25;font-size:15px;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+#incWrap{flex-basis:100%;gap:8px;align-items:center}
+.dualpen p{margin:0;color:var(--muted)}
+.dualpen b{color:var(--fg)}
 .ammopick{position:relative;display:inline-block}.ammopick .ico{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;flex:none}.ammopick .ico.none{border:1px dashed var(--line-hi);border-radius:3px;box-sizing:border-box}
 #ammoBtn{display:flex;align-items:center;gap:8px}
 .ammobox{position:absolute;z-index:20;top:calc(100% + 4px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(336px,calc(100vw - 24px));padding:8px;background:var(--panel);border:1px solid var(--line-hi);border-radius:3px;box-shadow:0 10px 24px #0008}.ammobox[hidden]{display:none}
@@ -431,8 +434,8 @@ html:has(#rg:not([hidden])){overflow:hidden}
       <div class="frow">
         <span class="chipset" id="armorWrap"><label class="lbl" for="armorIn">Target armor</label><input id="armorIn" class="sortsel armorin" type="number" min="0" max="100" step="1" inputmode="numeric"></span><span class="chipset" id="loadWrap"><label class="lbl" for="ammoSel">Loaded with</label><select id="ammoSel" class="sortsel" style="max-width:180px" title="Special ammo applied to every gun that accepts it"></select></span>
         <button class="chip" id="starBtn" type="button" aria-pressed="false" aria-label="Starred"></button>
-        <button class="chip" id="craftBtn" type="button" aria-pressed="false" title="Show items with no gunsmith recipe in the gun packs (loot, KubeJS or admin spawn only)">Show uncraftable</button>
-        <button class="chip" id="dualBtn" type="button" aria-pressed="false" title="Only guns that can be held in pairs, with the figures for one in each hand">Dual wield</button>
+        <span class="chipset" id="incWrap" role="group" aria-labelledby="incL"><span class="lbl" id="incL">Include</span><button class="chip" id="craftBtn" type="button" aria-pressed="false" title="Include items with no gunsmith recipe in the gun packs (loot, KubeJS or admin spawn only)">Uncraftable</button>
+        <button class="chip" id="dualBtn" type="button" aria-pressed="false" title="Guns that can be held in pairs show the figures for one in each hand">Dual wield</button></span>
       </div>
     </div>
     <div id="list"><div class="grid" id="grid"></div><div class="ledger" id="ledger"><table id="tbl"><thead></thead><tbody></tbody></table></div></div>
@@ -455,7 +458,7 @@ html:has(#rg:not([hidden])){overflow:hidden}
     <div class="slots" id="simAtts"></div>
     <section id="gsPick" aria-labelledby="gsT" hidden>
       <div class="gshead"><h3><b id="gsT"></b><span id="gsN"></span></h3><select id="gsSort" class="sortsel" aria-label="Sort by" title="Sort by"></select><button class="chip sq" id="gsX" type="button" aria-label="Close">✕</button></div>
-      <div id="gsScroll"><div id="gsList" role="group" aria-labelledby="gsT"></div><button class="chip" id="gsCraft" type="button">Show uncraftable</button></div>
+      <div id="gsScroll"><div id="gsList" role="group" aria-labelledby="gsT"></div><button class="chip" id="gsCraft" type="button">Include uncraftable</button></div>
       <div id="gsStat"></div>
     </section>
     <div class="stagebar"><div id="simGunOpts"></div><select id="simBest" class="chip" aria-label="Suggest parts"></select><button class="chip" id="simClear" type="button">Clear attachments</button></div>
@@ -484,7 +487,7 @@ html:has(#rg:not([hidden])){overflow:hidden}
 <svg hidden aria-hidden="true"><symbol id="si-damage" viewBox="0 0 16 16"><path d="M7 0h2v6h-2zM2 2h1v2h-1zM13 2h1v2h-1zM3 3h1v2h-1zM12 3h1v2h-1zM4 4h1v8h-1zM6 4h1v3h-1zM9 4h1v3h-1zM11 4h1v8h-1zM5 5h1v6h-1zM10 5h1v6h-1zM0 7h4v2h-4zM12 7h4v2h-4zM6 9h1v3h-1zM9 9h1v3h-1zM7 10h2v6h-2zM3 11h1v2h-1zM12 11h1v2h-1zM2 12h1v2h-1zM13 12h1v2h-1z"/></symbol><symbol id="si-dps" viewBox="0 0 16 16"><path d="M9 0h3v1h-3zM8 1h3v1h-3zM7 2h3v2h-3zM6 3h1v10h-1zM5 4h1v4h-1zM7 4h2v1h-2zM4 5h1v3h-1zM7 5h1v7h-1zM3 6h1v2h-1zM8 6h5v1h-5zM2 7h1v1h-1zM8 7h4v1h-4zM8 8h3v1h-3zM8 9h2v1h-2zM5 10h1v4h-1zM8 10h1v1h-1zM4 12h1v3h-1zM3 14h1v2h-1z"/></symbol><symbol id="si-head" viewBox="0 0 16 16"><path d="M4 1h8v5h-8zM3 2h1v9h-1zM12 2h1v9h-1zM2 3h1v7h-1zM13 3h1v7h-1zM7 6h2v3h-2zM4 9h3v3h-3zM9 9h3v3h-3zM7 11h2v1h-2zM4 12h1v3h-1zM6 12h1v3h-1zM9 12h1v3h-1zM11 12h1v3h-1zM5 14h1v1h-1zM7 14h2v1h-2zM10 14h1v1h-1z"/></symbol><symbol id="si-armor" viewBox="0 0 16 16"><path d="M2 1h5v4h-5zM9 1h5v8h-5zM7 2h2v1h-2zM7 3h1v1h-1zM8 4h1v2h-1zM2 5h4v4h-4zM6 6h1v3h-1zM7 7h1v1h-1zM3 9h3v2h-3zM8 9h5v2h-5zM6 10h1v5h-1zM4 11h2v2h-2zM9 11h3v2h-3zM8 12h1v4h-1zM5 13h1v1h-1zM7 13h1v3h-1zM9 13h2v1h-2zM9 14h1v1h-1z"/></symbol><symbol id="si-rpm" viewBox="0 0 16 16"><path d="M2 1h2v5h-2zM7 1h2v5h-2zM12 1h2v5h-2zM1 2h1v4h-1zM4 2h1v4h-1zM6 2h1v4h-1zM9 2h1v4h-1zM11 2h1v4h-1zM14 2h1v4h-1zM1 7h4v6h-4zM6 7h4v6h-4zM11 7h4v6h-4zM1 14h4v1h-4zM6 14h4v1h-4zM11 14h4v1h-4z"/></symbol><symbol id="si-mag" viewBox="0 0 16 16"><path d="M4 0h8v2h-8zM4 3h8v2h-8zM4 5h3v6h-3zM9 5h3v5h-3zM7 6h2v2h-2zM3 8h1v8h-1zM7 9h2v2h-2zM9 10h2v4h-2zM2 11h1v4h-1zM4 11h2v5h-2zM8 11h1v5h-1zM6 12h2v4h-2zM1 13h1v2h-1zM9 14h1v1h-1z"/></symbol><symbol id="si-reload" viewBox="0 0 16 16"><path d="M5 1h6v1h-6zM13 1h1v5h-1zM3 2h4v1h-4zM9 2h4v1h-4zM2 3h3v1h-3zM11 3h2v3h-2zM2 4h2v1h-2zM10 4h1v2h-1zM1 5h2v3h-2zM9 5h1v1h-1zM13 8h2v3h-2zM2 10h5v1h-5zM2 11h4v1h-4zM12 11h2v2h-2zM2 12h3v2h-3zM11 12h1v2h-1zM5 13h2v2h-2zM9 13h2v2h-2zM12 13h1v1h-1zM2 14h1v1h-1zM7 14h2v1h-2z"/></symbol><symbol id="si-pierce" viewBox="0 0 16 16"><path d="M7 0h2v5h-2zM12 4h1v8h-1zM13 5h1v6h-1zM5 6h1v4h-1zM14 6h1v4h-1zM0 7h5v2h-5zM6 7h6v2h-6zM15 7h1v2h-1zM7 11h2v5h-2z"/></symbol><symbol id="si-knock" viewBox="0 0 16 16"><path d="M11 1h5v14h-5zM6 3h1v10h-1zM7 4h1v8h-1zM8 5h1v6h-1zM0 6h1v4h-1zM2 6h1v4h-1zM4 6h2v4h-2zM9 7h1v2h-1z"/></symbol><symbol id="si-range" viewBox="0 0 16 16"><path d="M0 4h16v1h-16zM0 5h1v7h-1zM3 5h1v2h-1zM6 5h1v4h-1zM9 5h1v2h-1zM12 5h1v4h-1zM15 5h1v7h-1zM1 11h14v1h-14z"/></symbol><symbol id="si-speed" viewBox="0 0 16 16"><path d="M9 3h3v10h-3zM0 4h4v1h-4zM12 4h2v8h-2zM14 5h1v6h-1zM15 6h1v4h-1zM1 7h7v2h-7zM0 11h4v1h-4z"/></symbol><symbol id="si-aim" viewBox="0 0 16 16"><path d="M7 0h2v3h-2zM4 2h3v1h-3zM9 2h3v1h-3zM3 3h3v1h-3zM10 3h3v1h-3zM2 4h2v1h-2zM12 4h2v1h-2zM2 5h1v7h-1zM13 5h1v7h-1zM7 6h2v4h-2zM0 7h2v2h-2zM14 7h2v2h-2zM3 11h1v2h-1zM12 11h1v2h-1zM4 12h2v2h-2zM10 12h2v2h-2zM6 13h4v1h-4zM7 14h2v2h-2z"/></symbol><symbol id="si-spread" viewBox="0 0 16 16"><path d="M7 0h2v5h-2zM0 7h5v2h-5zM11 7h5v2h-5zM7 11h2v5h-2z"/></symbol><symbol id="si-recv" viewBox="0 0 16 16"><path d="M7 0h2v11h-2zM6 1h1v3h-1zM9 1h1v3h-1zM5 2h1v2h-1zM10 2h1v2h-1zM4 3h1v1h-1zM11 3h1v1h-1zM2 12h12v2h-12z"/></symbol><symbol id="si-rech" viewBox="0 0 16 16"><path d="M4 3h1v10h-1zM11 3h1v10h-1zM3 4h1v8h-1zM12 4h1v8h-1zM2 5h1v6h-1zM13 5h1v6h-1zM1 6h1v4h-1zM5 6h6v4h-6zM14 6h1v4h-1zM0 7h1v2h-1zM15 7h1v2h-1z"/></symbol><symbol id="si-time" viewBox="0 0 16 16"><path d="M5 0h6v2h-6zM3 1h2v2h-2zM11 1h2v2h-2zM2 2h1v3h-1zM13 2h1v3h-1zM1 3h1v10h-1zM3 3h1v1h-1zM7 3h2v7h-2zM12 3h1v1h-1zM14 3h1v10h-1zM0 5h1v6h-1zM15 5h1v6h-1zM9 8h4v2h-4zM2 11h1v3h-1zM13 11h1v3h-1zM3 12h1v3h-1zM12 12h1v3h-1zM4 13h1v2h-1zM11 13h1v2h-1zM5 14h6v2h-6z"/></symbol><symbol id="si-run" viewBox="0 0 16 16"><path d="M2 1h6v3h-6zM2 4h5v9h-5zM7 5h1v1h-1zM7 7h1v6h-1zM8 8h1v5h-1zM9 9h2v4h-2zM11 10h3v3h-3zM14 11h1v2h-1zM2 14h13v1h-13zM2 15h4v1h-4zM10 15h5v1h-5z"/></symbol><symbol id="si-weight" viewBox="0 0 16 16"><path d="M6 1h4v1h-4zM5 2h2v2h-2zM9 2h2v2h-2zM6 4h4v11h-4zM3 5h3v10h-3zM10 5h3v10h-3zM2 6h1v9h-1zM13 6h1v9h-1zM1 9h1v6h-1zM14 9h1v6h-1zM0 12h1v3h-1zM15 12h1v3h-1z"/></symbol><symbol id="si-boom" viewBox="0 0 16 16"><path d="M12 0h1v1h-1zM14 0h1v1h-1zM11 1h1v1h-1zM10 2h1v2h-1zM13 2h2v1h-2zM6 3h3v12h-3zM9 4h1v1h-1zM12 4h1v1h-1zM3 6h3v2h-3zM9 6h1v9h-1zM2 7h1v2h-1zM10 7h1v7h-1zM1 8h1v5h-1zM5 8h1v7h-1zM11 8h1v5h-1zM4 9h1v6h-1zM3 10h1v5h-1zM2 11h1v3h-1z"/></symbol><symbol id="si-fire" viewBox="0 0 16 16"><path d="M7 0h1v9h-1zM8 1h1v8h-1zM9 2h1v8h-1zM6 3h1v7h-1zM5 4h1v7h-1zM12 4h1v3h-1zM2 5h1v9h-1zM10 5h1v6h-1zM13 5h1v9h-1zM3 6h1v9h-1zM1 7h1v6h-1zM4 7h1v8h-1zM11 7h1v8h-1zM14 7h1v6h-1zM12 8h1v7h-1zM5 13h1v3h-1zM10 13h1v3h-1zM6 14h1v2h-1zM9 14h1v2h-1zM7 15h2v1h-2z"/></symbol><symbol id="si-zoom" viewBox="0 0 16 16"><path d="M4 0h5v2h-5zM2 1h2v2h-2zM9 1h2v2h-2zM1 2h1v9h-1zM11 2h1v12h-1zM2 3h1v1h-1zM6 3h1v7h-1zM10 3h1v1h-1zM0 4h1v5h-1zM12 4h1v5h-1zM4 6h2v1h-2zM7 6h2v1h-2zM2 9h1v3h-1zM10 9h1v4h-1zM3 10h1v2h-1zM9 10h1v2h-1zM12 10h1v5h-1zM4 11h5v2h-5zM13 12h1v4h-1zM14 13h1v3h-1zM15 14h1v1h-1z"/></symbol><symbol id="si-quiet" viewBox="0 0 16 16"><path d="M7 0h1v14h-1zM6 1h1v12h-1zM5 2h1v10h-1zM11 2h1v2h-1zM14 2h1v2h-1zM4 3h1v8h-1zM0 4h4v6h-4zM12 4h2v4h-2zM11 8h1v2h-1zM14 8h1v2h-1z"/></symbol><symbol id="si-knife" viewBox="0 0 16 16"><path d="M14 0h2v3h-2zM13 1h1v4h-1zM12 2h1v4h-1zM11 3h1v4h-1zM14 3h1v1h-1zM10 4h1v4h-1zM9 5h1v4h-1zM8 6h1v4h-1zM7 7h1v4h-1zM1 8h1v2h-1zM6 8h1v7h-1zM2 9h1v2h-1zM5 9h1v5h-1zM3 10h2v3h-2zM2 12h1v3h-1zM1 13h1v3h-1zM3 13h1v1h-1zM7 13h1v1h-1zM0 14h1v2h-1z"/></symbol><symbol id="si-ads" viewBox="0 0 16 16"><path d="M3 2h10v2h-10zM1 3h2v2h-2zM13 3h2v9h-2zM3 4h1v1h-1zM10 4h3v1h-3zM0 5h2v5h-2zM6 5h2v5h-2zM12 5h1v8h-1zM15 5h1v5h-1zM5 6h1v3h-1zM8 6h1v3h-1zM1 10h3v2h-3zM10 10h2v3h-2zM4 11h6v2h-6zM3 12h1v1h-1z"/></symbol><symbol id="si-heat" viewBox="0 0 16 16"><path d="M6 0h4v1h-4zM5 1h2v14h-2zM9 1h2v14h-2zM13 3h2v1h-2zM13 5h2v1h-2zM7 6h2v10h-2zM13 7h2v1h-2zM4 9h1v6h-1zM11 9h1v6h-1zM3 10h1v4h-1zM12 10h1v4h-1zM6 15h1v1h-1zM9 15h1v1h-1z"/></symbol><symbol id="si-charge" viewBox="0 0 16 16"><path d="M1 2h13v1h-13zM1 3h1v10h-1zM13 3h1v10h-1zM3 4h2v7h-2zM6 4h2v7h-2zM9 4h2v7h-2zM14 4h1v7h-1zM15 5h1v5h-1zM2 12h11v1h-11z"/></symbol><symbol id="si-gun" viewBox="0 0 16 16"><path d="M1 3h1v12h-1zM14 3h1v4h-1zM2 4h12v4h-12zM15 4h1v3h-1zM2 8h3v4h-3zM6 8h1v1h-1zM7 9h1v2h-1zM6 10h1v2h-1zM0 11h1v4h-1zM5 11h1v1h-1zM2 12h2v3h-2z"/></symbol><symbol id="si-craft" viewBox="0 0 16 16"><path d="M2 0h10v4h-10zM12 1h1v4h-1zM13 2h1v4h-1zM2 4h4v1h-4zM7 4h2v12h-2zM11 4h1v1h-1zM6 11h1v5h-1zM9 11h1v5h-1z"/></symbol><symbol id="si-stack" viewBox="0 0 16 16"><path d="M7 1h2v7h-2zM5 2h2v5h-2zM9 2h2v5h-2zM3 3h2v3h-2zM11 3h2v3h-2zM2 4h1v1h-1zM13 4h1v1h-1zM2 7h2v2h-2zM12 7h2v2h-2zM4 8h2v2h-2zM10 8h2v2h-2zM6 9h4v2h-4zM2 10h2v2h-2zM12 10h2v2h-2zM4 11h2v2h-2zM10 11h2v2h-2zM6 12h4v2h-4zM7 14h2v1h-2z"/></symbol><symbol id="si-slots" viewBox="0 0 16 16"><path d="M1 1h6v1h-6zM9 1h6v1h-6zM1 2h1v5h-1zM6 2h1v5h-1zM9 2h1v5h-1zM14 2h1v5h-1zM2 6h4v1h-4zM10 6h4v1h-4zM1 9h6v6h-6zM12 9h2v6h-2zM10 11h2v2h-2zM14 11h2v2h-2z"/></symbol></svg>
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="pk" id="pk" hidden role="dialog" aria-modal="true" aria-labelledby="pkTitle"><div class="pkbox">
-  <div class="pkhead"><h3 id="pkTitle"></h3><input id="pkQ" class="search" type="search" placeholder="Search" aria-label="Search"><button class="chip" id="pkCraft" type="button" aria-pressed="false">Show uncraftable</button><button class="chip sq" id="pkX" type="button" aria-label="Close">✕</button></div>
+  <div class="pkhead"><h3 id="pkTitle"></h3><input id="pkQ" class="search" type="search" placeholder="Search" aria-label="Search"><button class="chip" id="pkCraft" type="button" aria-pressed="false">Include uncraftable</button><button class="chip sq" id="pkX" type="button" aria-label="Close">✕</button></div>
   <div class="pkbody" id="pkBody"></div>
 </div></div>
 <script>
@@ -756,7 +759,7 @@ function rows() {
   const src = tabSrc(), q = st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const ty = st.type[st.tab];
   const craftOnly = !SHOW_UNCRAFT && !st.star;   // starred items show with or without a recipe
-  let r = src.filter(x => (!st.star || STARS.has(x.id)) && (!ty || x.type === ty) && (!craftOnly || x.recipe) && (!TWO || st.tab !== 'guns' || dualOk(x)) && q.every(t => x.hay.includes(t)));
+  let r = src.filter(x => (!st.star || STARS.has(x.id)) && (!ty || x.type === ty) && (!craftOnly || x.recipe) && q.every(t => x.hay.includes(t)));
   const [k, dir] = st.sort[st.tab];
   const col = COLS[st.tab].find(c => c.k === k);
   const val = x => col && col.s ? col.s(x) : x[k];
@@ -810,7 +813,7 @@ function tile(x, col, max, sel) {
   big = numTxt(col, x); lab = esc(col.t);
   if (col.k === 'nG') { big = x.nG; lab = x.nG === 1 ? 'gun takes it' : 'guns take it'; } else if (st.tab === 'ammo') { big = x.n; lab = x.n === 1 ? 'gun fires it' : 'guns fire it'; }
   if (typeof v === 'number' && max > 0) bar = Math.max(0, Math.min(1, Math.abs(v) / max)) * 100;
-  return `<button class="tile" type="button" data-id="${esc(x.id)}" aria-pressed="${x.id === sel}"><span class="art">${ico(x.id)}${STARS.has(x.id) ? '<i class="st" aria-label="Starred">★</i>' : ''}</span><b class="nm">${esc(x.name)}</b><span class="meta">${meta}${st.tab !== 'ammo' && !x.recipe ? '<span class="utag">Uncraftable</span>' : ''}</span><span class="val"><b>${big}</b>${lab}</span>${bar == null ? '' : `<span class="bar"><i style="width:${bar.toFixed(1)}%"></i></span>`}</button>`;
+  return `<button class="tile" type="button" data-id="${esc(x.id)}" aria-pressed="${x.id === sel}"><span class="art">${ico(x.id)}${STARS.has(x.id) ? '<i class="st" aria-label="Starred">★</i>' : ''}</span><b class="nm">${esc(x.name)}</b><span class="meta">${meta}${st.tab !== 'ammo' && !x.recipe ? '<span class="utag">Uncraftable</span>' : ''}${twoOn(x) ? '<span class="utag">×2</span>' : ''}</span><span class="val"><b>${big}</b>${lab}</span>${bar == null ? '' : `<span class="bar"><i style="width:${bar.toFixed(1)}%"></i></span>`}</button>`;
 }
 function table(keep) {
   const src = tabSrc, cols = COLS[st.tab], [sk, sd] = st.sort[st.tab], r = rows(), grid = VIEW === 'grid';
@@ -825,7 +828,7 @@ function table(keep) {
   $('count').textContent = `${r.length} of ${SOURCES[st.tab].length}`;
   let sel = st.sel[st.tab]; const was = sel;
   if (!sel || !r.some(x => x.id === sel)) sel = r[0] ? (st.sel[st.tab] = r[0].id) : sel;
-  const empty = st.star && !src().some(x => STARS.has(x.id)) ? 'No starred items here yet. Open an item and press the star.' : `Nothing matches${st.q ? ` “${esc(st.q)}”` : ' these filters'}.${SHOW_UNCRAFT || st.star ? '' : ' Items without a recipe are hidden; turn on “Show uncraftable” to see them.'}`;
+  const empty = st.star && !src().some(x => STARS.has(x.id)) ? 'No starred items here yet. Open an item and press the star.' : `Nothing matches${st.q ? ` “${esc(st.q)}”` : ' these filters'}.${SHOW_UNCRAFT || st.star ? '' : ' Items without a recipe are hidden; turn on Include: “Uncraftable” to see them.'}`;
   if (grid) {
     // tiles show a number: sorted by name or type they fall back to the tab's main one
     const num = {guns: 'adps', atts: 'nG', ammo: 'n'}[st.tab], pick = cols.find(c => c.k === sk);
@@ -835,7 +838,7 @@ function table(keep) {
     $('tbl').tBodies[0].innerHTML = '';
   } else {
     $('tbl').tHead.innerHTML = '<tr>' + cols.map(c => `<th data-k="${c.k}" class="${c.n ? 'num' : ''}" ${c.k === sk ? `data-dir="${sd}"` : ''}>${c.t}</th>`).join('') + '</tr>';
-    const body = l => l.map(x => `<tr tabindex="0" data-id="${esc(x.id)}" class="${x.id === sel ? 'sel' : ''}">` + cols.map(c => `<td class="${c.n ? 'num' : ''}">${c.r(x)}${c.k === 'type' && st.tab !== 'ammo' && !x.recipe ? '<span class="utag">Uncraftable</span>' : ''}</td>`).join('') + '</tr>').join(''), ths = [...$('tbl').tHead.rows[0].cells], key = [st.tab, SHOW_UNCRAFT, sk].join();
+    const body = l => l.map(x => `<tr tabindex="0" data-id="${esc(x.id)}" class="${x.id === sel ? 'sel' : ''}">` + cols.map(c => `<td class="${c.n ? 'num' : ''}">${c.r(x)}${c.k === 'type' && st.tab !== 'ammo' && !x.recipe ? '<span class="utag">Uncraftable</span>' : ''}${c.k === 'type' && twoOn(x) ? '<span class="utag">×2</span>' : ''}</td>`).join('') + '</tr>').join(''), ths = [...$('tbl').tHead.rows[0].cells], key = [st.tab, SHOW_UNCRAFT, sk].join();
     if (!colW[key]) { $('tbl').tBodies[0].innerHTML = body(src()); colW[key] = ths.map(h => h.getBoundingClientRect().width); }
     ths.forEach((h, i) => { h.style.minWidth = colW[key][i] + 'px'; });
     $('tbl').tBodies[0].innerHTML = r.length ? body(r)
@@ -877,7 +880,7 @@ const si = l => SI[l] ? `<svg class="si" aria-hidden="true"><use href="#si-${SI[
 const spec = (label, val, extra) => `<div class="spec"><span>${si(label)}${label}</span><b>${val}</b>${extra ? ` <em>${extra}</em>` : ''}</div>`;
 const matsHtml = (r, extra) => r ? `<div class="dim">${esc(r.table)}${extra || ''}</div><ul class="mats">${r.mats.map(m => `<li title="${esc(m.id)}"><span class="ing">${ingIco(m.id)}<span>${esc((D.ingNames || {})[m.id] || prettyId(m.id))}</span></span><b>× ${m.n}</b></li>`).join('')}</ul>`
   : '<div class="dim">No crafting recipe in the gun packs.</div>';
-const hero = (x, kind, btn, bar) => `<div class="wall hero"><div class="v3host">${ico(x.id)}</div><div class="ttl"><h2 class="${x.name.length > 22 ? 'long' : ''}" title="${esc(x.id)}">${esc(x.name)}</h2><div class="acts"><button class="chip star" type="button" data-star="${esc(x.id)}" aria-pressed="${STARS.has(x.id)}" aria-label="Star this item" title="Star this item">${STARS.has(x.id) ? '★' : '☆'}</button>${btn}</div><p class="kind">${kind}${kind !== 'Ammo' && !x.recipe ? '<span class="utag">Uncraftable</span>' : ''}</p>${x.desc ? `<p class="desc">${esc(x.desc)}</p>` : ''}</div></div><div class="crate">${bar}</div>`;
+const hero = (x, kind, btn, bar) => `<div class="wall hero"><div class="v3host">${ico(x.id)}</div><div class="ttl"><h2 class="${x.name.length > 22 ? 'long' : ''}" title="${esc(x.id)}">${esc(x.name)}</h2><div class="acts"><button class="chip star" type="button" data-star="${esc(x.id)}" aria-pressed="${STARS.has(x.id)}" aria-label="Star this item" title="Star this item">${STARS.has(x.id) ? '★' : '☆'}</button>${btn}</div><p class="kind">${kind}${kind !== 'Ammo' && !x.recipe ? '<span class="utag">Uncraftable</span>' : ''}${kind !== 'Ammo' && twoOn(x) ? '<span class="utag">×2</span>' : ''}</p>${x.desc ? `<p class="desc">${esc(x.desc)}</p>` : ''}</div></div><div class="crate">${bar}</div>`;
 
 // ---------- 3D view: one WebGL canvas that moves between the item sheet and the Gunsmith; models/<id>.js is loaded when an item is opened
 const V3 = (() => {
@@ -1170,7 +1173,7 @@ function gunSheet(g) {
     + spec('Armor pen', fx(effPen(g) * 100, 0) + '%', dlt(g, effPen, 0, 100, '%'))
     + spec('Rounds/min', g.rpm ? fx(realRpm(g), 0) : '—', twoOn(g) ? 'both guns' : g.rpm && Math.abs(realRpm(g) / g.rpm - 1) > .01 ? fx(g.rpm) + ' in the gun file' : '') + spec('Magazine', fx(twoOn(g) ? baseStats(g).mag : g.mag), twoOn(g) ? 'two of ' + fx(g.mag) : '');
   return hero(g, `${esc(GTYPE[g.type] || g.type)}, ${esc(g.ammoName || '')}, ${esc(PACK[g.pack] || g.pack)} pack`,
-    g.damage != null && g.rpm ? `<button class="btn" type="button" data-gs="gun" data-id="${esc(g.id)}">Build in Gunsmith</button>` : '', bar) + `
+    g.damage != null && g.rpm ? `<button class="btn" type="button" data-gs="gun" data-id="${esc(g.id)}">Build in Gunsmith</button>` : '', bar) + (twoOn(g) ? `<div class="sec dualpen"><p><b>Dual wield penalty:</b> recoil ×${dualKick(g)}, hip spread ×1.5${g.type === 'pistol' ? '' : ', reload takes twice as long'}. DPS does not subtract these.</p></div>` : '') + `
   <div class="sec"><h3>${fall ? 'Damage by range' : 'Damage'}</h3>${fall ? `<div class="fall">${fall}</div>` : ''}<div class="specs">
     ${spec('DPS (body)', fx(dpsOf(g), 1), (baseStats(g).burst && g.modes.length > 1 ? 'in burst mode ' : '') + dlt(g, dpsOf, 1, 1, ''))}
     ${spec('Headshot', '×' + fx(ammoOn(g) ? amStats(g).headshot : g.headshot))}
@@ -2101,11 +2104,11 @@ const RG = (() => {
 
   // ----- the range itself, block by block; block x covers x - .5 to x + .5, floor level is y 0
   // ZL is the 0 m line: where you stand when you are right up against the fence, whose middle is at FZ
-  const X = 6, ZL = -6, FZ = ZL - .425, Z0 = -134, Z1 = 7, Y0 = -1, Y1 = 8, WX = 2 * X + 1, WY = Y1 - Y0 + 1, WZ = Z1 - Z0 + 1, cells = [];
+  const X = 6, ZL = -6, FZ = ZL, Z0 = -134, Z1 = 7, Y0 = -1, Y1 = 8, WX = 2 * X + 1, WY = Y1 - Y0 + 1, WZ = Z1 - Z0 + 1, cells = [];
   const PLATES = [[-4, -12], [4, -17], [-4, -25], [4, -35], [-4, -55], [4, -75], [-4, -95], [4, -115]].map(([x, z]) => [x, z + ZL]), BULLS = [[5, -23], [-5, -43], [5, -63], [-5, -83], [5, -103]].map(([x, z]) => [x, z + ZL]);
   const cell = (x, y, z) => (y - Y0) * WZ * WX + (z - Z0) * WX + x + X, inside = (x, y, z) => x >= -X && x <= X && y >= Y0 && y <= Y1 && z >= Z0 && z <= Z1;
   const B = (x, y, z) => inside(x, y, z) ? cells[cell(x, y, z)] : undefined;
-  const aim0 = () => ZL - SIM.range;   // where the dummy stands
+  const aim0 = () => FZ + .425 - SIM.range;   // where the dummy stands
   function plan(x, y, z) {
     const w = z - ZL, a = Math.abs(x), h = (Math.imul(x * 73856093 ^ y * 19349663 ^ z * 83492791, 0x5bd1e995) >>> 8) % 100, old = h < 12 ? 'mossy' : h < 28 ? 'crack' : 'brick', line = w % 10 === 0;
     if (y < 0) return z === -6 && a < 3 ? 'hazard' : z >= -6 ? 'smooth' : w < -121 ? 'gravel' : a < 3 ? line ? w % 50 ? 'white' : 'yellow' : 'gravel' : 'grass';
@@ -2139,8 +2142,8 @@ const RG = (() => {
     return Object.entries(by).map(([t, o]) => ({t, ...buffer(o)}));
   }
   // ----- two boards on the front wall: what the keys do, and the distances; 128 units to a block
-  const BD = [{x: -4.35, y: 1.053 + (touch ? 274 : 328) / 128, w: 224, h: touch ? 274 : 328}, {x: 2.6, y: 1.053 + 164 / 128, w: 192, h: 164}], BZ = -5.44, STEPS = [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
-  const TILES = [{d: -1, t: '-', x: 8, y: 92, w: 84, h: 62}, {d: 1, t: '+', x: 100, y: 92, w: 84, h: 62}];
+  const BD = [{x: -4.35, y: 1.053 + (touch ? 274 : 328) / 128, w: 224, h: touch ? 274 : 328}, {x: 2.6, y: 1.053 + 164 / 128, w: 192, h: 164}, {x: 4.22, y: 1.053 + 164 / 128, w: 160, h: 164}], BZ = -5.44, STEPS = [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
+  const TILES = [{d: -1, t: '-', x: 8, y: 92, w: 84, h: 62}, {d: 1, t: '+', x: 100, y: 92, w: 84, h: 62}, {d: 0, t: 'go', x: 8, y: 36, w: 144, h: 62}];
   const next = d => (d > 0 ? STEPS.find(v => v > SIM.range) : STEPS.filter(v => v < SIM.range).pop()) || SIM.range;
   const KEYS = touch ? [['Drag', 'Look around'], ['Ring', 'Walk'], ['', 'Push far: run'], ['*jump', 'Jump'], ['*fire', 'Fire, or hold'], ['', 'Drag: steer'], ['*aim', 'Aim'], ['*reload', 'Reload'], ['*mode', 'Auto or semi'], ['*inspect', 'Show the gun'], ['*leave', 'Leave'], ['Shoot - or + to', ''], ['move the dummy.', '']]
     : [['Mouse', 'Look'], ['Left', 'Fire, press'], ['Right', 'Aim'], ['WASD', 'Walk'], ['Q, WW', 'Run'], ['Shift', 'Sneak'], ['Space', 'Jump'], ['C', 'Lie down'], ['R', 'Reload'], ['G', 'Fire mode'], ['N', 'Inspect'], ['V', 'Zoom, aiming'], ['Wheel', 'Move dummy'], ['T', 'Reset count'], ['M', 'Sound'], ['Esc x2', 'Leave']];
@@ -2150,13 +2153,23 @@ const RG = (() => {
   const drawKeys = () => board('bd0', x => { wood(x, 'plank'); x.fillStyle = '#000'; x.textAlign = 'center'; x.fillText('Controls', 112, 22); const list = S && S.two ? KEYS2() : KEYS, wide = i => Math.max(...list.filter(q => q[1]).map(q => i === 0 && q[0][0] === '*' ? 16 : x.measureText(q[i]).width)), a = wide(0), at = Math.max(6, (224 - a - 10 - wide(1)) / 2) + a, gap = Math.min(18, (BD[0].h - 58) / (list.length - 1));
     list.forEach(([k, v], i) => { const y = 44 + i * gap; x.fillStyle = '#400000'; if (!v) { x.textAlign = 'center'; x.fillText(k, 112, y); return; } if (k[0] === '*') { x.save(); x.translate(at - 16, y - 14); x.scale(.5, .5); x.fill(new Path2D($('rgTouch').querySelector(`[data-t=${k.slice(1)}] path`).getAttribute('d'))); x.restore(); } else { x.textAlign = 'right'; x.fillText(k, at, y); } x.textAlign = 'left'; x.fillStyle = '#000'; x.fillText(v, at + 10, y); }); });
   let drawn = '';
+  function drawPractice() {
+    const P = S && S.prac, b = TILES[2];
+    board('bd2', x => {
+      wood(x, 'plank'); x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText('Random targets', 80, 24);
+      x.fillStyle = S && S.over === b ? '#fff' : '#2b1d0e'; x.fillRect(b.x, b.y, b.w, b.h); x.drawImage(BASE.img['b:spruce'], 0, 0, 16, 16 * b.h / b.w, b.x + 3, b.y + 3, b.w - 6, b.h - 6); x.fillStyle = '#0005'; x.fillRect(b.x + 3, b.y + 3, b.w - 6, b.h - 6);
+      x.fillStyle = '#fff'; x.font = '32px MCRange'; x.fillText(P && !P.done ? 'Stop' : 'Start', 80, 78); x.font = '16px MCRange'; x.fillStyle = '#000';
+      x.fillText(P && P.done ? nHits(P.hits) : '60 seconds', 80, 124); x.fillText('Best ' + best, 80, 146);
+    });
+  }
   function drawSteps() {   // the one you look at has a white edge; at either end the button goes dim
-    const key = SIM.range + ' ' + (S && S.over ? S.over.t : ''); if (key === drawn) return; drawn = key;
+    const P = S && S.prac, key = SIM.range + ' ' + (S && S.over ? S.over.t : '') + (P ? ' ' + P.done + P.hits : ''); if (key === drawn) return; drawn = key; drawPractice();
     board('bd1', x => {
       const plate = (b, edge, dark) => { x.fillStyle = edge; x.fillRect(b.x, b.y, b.w, b.h); x.drawImage(BASE.img['b:spruce'], 0, 0, 16, Math.min(16, 16 * b.h / b.w), b.x + 3, b.y + 3, b.w - 6, b.h - 6); x.fillStyle = dark; x.fillRect(b.x + 3, b.y + 3, b.w - 6, b.h - 6); };
       wood(x, 'plank'); x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText('Distance', 97, 24);
       plate({x: 8, y: 36, w: 176, h: 50}, '#2b1d0e', '#0005'); x.fillStyle = '#fff'; x.font = '40px MCRange'; x.fillText(SIM.range + ' m', 98, 76); x.font = '16px MCRange';
       for (const b of TILES) {
+        if (!b.d) continue;
         plate(b, S && S.over === b ? '#fff' : '#2b1d0e', '#0005'); const cx = b.x + b.w / 2, cy = b.y + b.h / 2; x.fillStyle = next(b.d) === SIM.range ? '#fff4' : '#fff';
         x.fillRect(cx - 15, cy - 3, 30, 6); if (b.d > 0) { x.fillRect(cx - 3, cy - 15, 6, 12); x.fillRect(cx - 3, cy + 3, 6, 12); }
       }
@@ -2167,14 +2180,26 @@ const RG = (() => {
     if (!S || !cam || S.pos[2] < BZ + .3) return null; const {f, r, u} = basis(), a = sx == null ? 0 : (sx / cam.W * 2 - 1) * cam.t * cam.W / cam.H, b = sx == null ? 0 : (1 - sy / cam.H * 2) * cam.t, d = f.map((v, i) => v + r[i] * a + u[i] * b); if (d[2] > -.05) return null;
     const o = [S.pos[0], eye(), S.pos[2]], k = (BZ - o[2]) / d[2]; return {x: o[0] + d[0] * k, y: o[1] + d[1] * k, free: () => !ray(o, d.map(v => v * k))};
   }
-  function pick(sx, sy) { const p = spot(sx, sy), x = p && (p.x - BD[1].x) * 128, y = p && (BD[1].y - p.y) * 128, hit = p && TILES.find(q => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h); return hit && p.free() ? hit : null; }
+  function pick(sx, sy) { const p = spot(sx, sy), hit = p && TILES.find(q => { const b = BD[q.d ? 1 : 2], x = (p.x - b.x) * 128, y = (b.y - p.y) * 128; return x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h; }); return hit && p.free() ? hit : null; }
   // phones: the range is played sideways; where the browser cannot turn the page itself (iPhone), it asks for it
   const phone = touch && Math.min(screen.width, screen.height) < 600, tall = () => phone && innerHeight > innerWidth;
   function wide() { if (!phone || !root.requestFullscreen) return; const p = document.fullscreenElement ? Promise.resolve() : root.requestFullscreen({navigationUI: 'hide'}); Promise.resolve(p).then(() => screen.orientation.lock('landscape')).catch(() => {}); }
   const VP = document.querySelector('meta[name=viewport]'), VP0 = VP.content, notch = on => { VP.content = VP0 + (on ? ',viewport-fit=cover' : ''); };
   function upright() { const v = tall(); root.classList.toggle('tall', v); if (!S || !S.ready) return; if (v && S.run) pause(); else if (!v && !S.run && S.asked) start(); S.asked = v; }
   const free = () => !touch && !noLock && !document.pointerLockElement, under = e => free() ? pick(e.clientX, e.clientY) : pick();
-  function press(b) { play('ui', .5); setRange(next(b.d)); S.rep = {b, t: clock() + .4}; }
+  let best = 0; const nHits = n => n + (n === 1 ? ' hit' : ' hits'), ROUND = 60, pracEl = document.createElement('div');
+  pracEl.id = 'rgPrac'; pracEl.hidden = true; pracEl.style.cssText = 'position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:6px 14px;background:#000a;color:#fff;font:20px/1.3 MCRange,monospace;text-shadow:2px 2px #3f3f3f;white-space:nowrap;pointer-events:none;border-radius:3px;z-index:2'; root.appendChild(pracEl);
+  const pracOn = () => !!(S && S.prac && !S.prac.done), lane = () => PLATES.map(([x, z]) => ({x, z, rot: 0, up: 0}));
+  const reach = () => { const f = (S.b.falloff || []).map(q => q[0]).filter(v => Number.isFinite(v)); return clamp(f.length ? Math.max(...f) : 40, 10, 100); };
+  const popUp = () => ({x: S.rand() * 8 - 4, z: FZ + .425 - (5 + S.rand() * (reach() - 5)), rot: 90, up: 0});
+  const knock = (q, now) => { if (!q || q.up) return; q.up = now + 5; mark(false); play(any('plate', 3), .7, .9 + Math.random() * .1); if (pracOn()) { S.prac.hits++; S.prac.next = now + .35; } };
+  function practise() { if (pracOn()) { S.prac = null; S.pl = lane(); } else { S.prac = {left: ROUND, hits: 0, done: false, next: 0, show: 6}; S.pl = [popUp()]; } drawSteps(); }
+  function round(now, dt) {
+    const P = S.prac; if (pracOn()) { P.left -= dt; if (P.next && now >= P.next) { P.next = 0; S.pl = [popUp()]; } if (P.left <= 0) { P.done = true; best = Math.max(best, P.hits); S.pl = lane(); } } else if (P) P.show -= dt;
+    pracEl.hidden = !P || P.show <= 0; if (!pracEl.hidden) { const s = P.done ? `Time! ${nHits(P.hits)} · best ${best}` : `${Math.ceil(P.left)} s · ${nHits(P.hits)} · up to ${Math.round(reach())} m`; if (pracEl.textContent !== s) pracEl.textContent = s; }
+    drawSteps();
+  }
+  function press(b) { play('ui', .5); if (!b.d) { S.rep = null; return practise(); } setRange(next(b.d)); S.rep = {b, t: clock() + .4}; }
   function init() {
     if (gl) return true; gl = cv.getContext('webgl', {antialias: true, alpha: false, stencil: true}); if (!gl) return false;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram(), I = BASE.img;
@@ -2199,8 +2224,8 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     world = build(); geo.plateUp = buffer(BASE.plate.up); geo.plateBase = buffer(BASE.plate.base);
     for (let m = 10; m <= 120; m += 10) {
       texture('n' + m, sign(m), {mip: 1});
-      for (const s of [-1, 1]) { box(pl, [s * 4 - .04, 0, ZL - m - .08], [s * 4 + .04, .55, ZL - m]); box(pl, [s * 4 - .5, .55, ZL - m - .08], [s * 4 + .5, 1.05, ZL - m], null, f => f); }
-      world.push({t: 'n' + m, ...made(o => { for (const s of [-1, 1]) box(o, [s * 4 - .5, .55, ZL - m - .08], [s * 4 + .5, 1.05, ZL - m], () => [0, 0, 1, 1], f => !f); })});
+      for (const s of [4 - (m - 10) / 44]) { box(pl, [s - .04, 0, ZL - m - .08], [s + .04, .55, ZL - m]); box(pl, [s - .5, .55, ZL - m - .08], [s + .5, 1.05, ZL - m], null, f => f); }
+      world.push({t: 'n' + m, ...made(o => { for (const s of [4 - (m - 10) / 44]) box(o, [s - .5, .55, ZL - m - .08], [s + .5, 1.05, ZL - m], () => [0, 0, 1, 1], f => !f); })});
     }
     for (const [i, {x, y, w, h}] of BD.entries()) { const a = [x, y - h / 128, BZ - .06], b = [x + w / 128, y, BZ]; box(pl, a, b, null, f => f); world.push({t: 'bd' + i, ...made(o => box(o, a, b, () => [0, 0, 1, 1], f => !f))}); }
     // the oak fence in the doorway, in the measures of the game: a post 4/16 thick in every block, two rails 2/16 thick
@@ -2335,7 +2360,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
   function ray(o, d) {   // d in blocks; hit as a share of d
     let r = wall(o, d); if (!r && d[1] < 0 && o[1] > 0 && -o[1] / d[1] <= 1) r = {t: -o[1] / d[1], what: 'ground', b: 'grass', n: [0, 1, 0]};
     const near = (t, h) => { if (t <= 1 && (!r || t < r.t)) r = {t, ...h()}; }, m = [0, 0, aim0()];
-    near(slab(o, d, HIT[0].map((v, k) => v + m[k]), HIT[1].map((v, k) => v + m[k])), () => ({what: 'dummy'})); if (r && r.what === 'dummy') { const y = o[1] + d[1] * r.t; r.what = y >= HEAD[0] && y <= HEAD[1] ? 'head' : 'body'; }
+    if (!pracOn()) near(slab(o, d, HIT[0].map((v, k) => v + m[k]), HIT[1].map((v, k) => v + m[k])), () => ({what: 'dummy'})); if (r && r.what === 'dummy') { const y = o[1] + d[1] * r.t; r.what = y >= HEAD[0] && y <= HEAD[1] ? 'head' : 'body'; }
     S.pl.forEach((q, i) => { if (!q.up) for (const [a, b] of PLATE) near(slab(o, d, [a[0] + q.x, a[1], a[2] + q.z], [b[0] + q.x, b[1], b[2] + q.z]), () => ({what: 'plate', i})); });
     return r;
   }
@@ -2362,11 +2387,11 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
   function land(e, now) {
     const b = S.b, z = aim0(); if (!e.p) return;
     if (e.what === 'ground') { S.holes.push(e); if (S.holes.length > 80) S.holes.shift(); crumbs(e.p, e.b); play(e.b === 'grass' ? any('dirt', 2) : any(foot(e.b), 3), .3, .8 + Math.random() * .3); }
-    else if (e.what === 'plate') { const q = S.pl[e.i]; if (!q.up) { q.up = now + 5; mark(false); play(any('plate', 3), .7, .9 + Math.random() * .1); } }   // it falls and stands up again after 100 ticks
+    else if (e.what === 'plate') knock(S.pl[e.i], now);   // it falls and stands up again after 100 ticks
     else { const base = shotDamageAt(b, e.d) / b.pellets * (e.what === 'head' ? b.headshot : 1); if (b.ignite) S.burn = S.burn || now + 1; hurt([base * (1 - b.pen), base * b.pen], '', e, now); }
     if (b.explDamage) {
       let d = 1e9; for (const x of [-.3, 0, .3]) for (const y of [0, 1, 2]) for (const w of [-.3, 0, .3]) { const k = !x + (y === 1) + !w; if (k === 0 || k >= 2) d = Math.min(d, Math.hypot(e.p[0] - x, e.p[1] - y, e.p[2] - z - w)); }
-      boom(e.p, b.explRadius); if (d < b.explRadius) hurt([b.explDamage * (1 - d / b.explRadius)], 'expl', e, now);
+      boom(e.p, b.explRadius); if (pracOn()) { for (const q of S.pl) if (Math.hypot(e.p[0] - q.x, e.p[1] - 1.4, e.p[2] - q.z) < b.explRadius) knock(q, now); } else if (d < b.explRadius) hurt([b.explDamage * (1 - d / b.explRadius)], 'expl', e, now);
     }
   }
   function hurt(list, cls, e, now) {
@@ -2462,11 +2487,11 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     S.bob += ((go && !up ? Math.min(.1, sp / 20) : 0) - S.bob) * Math.min(1, dt * 10);
     if (go) for (const i of [0, 2]) { const v = S.pos[i]; S.pos[i] = was[i]; const p = [...S.pos]; p[i] = v; if (!stuck(p)) S.pos[i] = v; else if (i && atFence(p)) S.pos[2] = FZ + (was[2] > FZ ? .425 : -.425); }
     if (spr && !up && Math.hypot(S.pos[0] - was[0], S.pos[2] - was[2]) < sp * dt * .2) S.want = !!(j && j[2]);   // running into something ends it
-    const dx = S.pos[0], dz = S.pos[2] - aim0(), dd = Math.hypot(dx, dz); if (dd < .75) { const m = .75 / (dd || 1); S.pos[0] = dx * m || .01; S.pos[2] = (dd ? dz * m : .75) + aim0(); }
+    const dx = S.pos[0], dz = S.pos[2] - aim0(), dd = Math.hypot(dx, dz); if (dd < .75 && !pracOn()) { const m = .75 / (dd || 1); S.pos[0] = dx * m || .01; S.pos[2] = (dd ? dz * m : .75) + aim0(); }
     if ((k.Space || S.hop) && !up && !S.lie) S.vy = 8.4; if (S.vy || up) { S.vy -= 28 * dt; const h = S.pos[1] + S.vy * dt; if (!stuck([S.pos[0], h, S.pos[2]])) S.pos[1] = h; else { if (S.vy < 0) { S.pos[1] = Math.floor(h + 1e-4) + 1; tread(.3); } S.vy = 0; } }
     S.eyeY += ((S.lie ? .45 : sneak ? 1.27 : 1.62) - S.eyeY) * Math.min(1, dt * 14);
     if (S.aims) { const a = S.aims[Math.min(S.zoomI, S.aims.length - 1)]; S.aim = S.aim.map((v, i) => mix(v, a[i], Math.min(1, dt * 14))); }
-    each(() => act(now, dt));
+    each(() => act(now, dt)); round(now, dt);
     for (const r of S.wait.filter(r => r.t <= now).sort((a, c) => a.t - c.t)) land(r, now); S.wait = S.wait.filter(r => r.t > now);
     if (S.burn && now >= S.burn) { S.burn = now - S.lastHit > 3 ? 0 : S.burn + 1; if (S.burn) { S.dmg += BURN_DPS; S.lastAt = now; number(BURN_DPS, 'fire'); tally(BURN_DPS, now); } }
     for (const p of S.pl) { if (p.up && now >= p.up) p.up = 0; p.rot = p.up ? Math.min(90, p.rot + 900 * dt) : Math.max(0, p.rot - 360 * dt); }
@@ -2502,6 +2527,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     over(now);
   }
   function figure() {
+    if (pracOn()) return;
     const ph = Math.min(S.dm.a * .75, 40), s = Math.sin(S.dm.sh), bw = ph > 0 ? -(s * Math.PI / 100 * ph) : 0, hs = ph > 0 ? s * Math.PI / 20 * Math.min(ph, 1) : 0, d = v => v / D2;
     const B = mul(move(0, 0, aim0()), mul([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1], mul(move(0, -1.501, 0), size(1 / 16, 1 / 16, 1 / 16)))), swing = mul(B, mul(move(0, 23, 0), mul(rotX(d(bw / 2)), move(0, -24, 0))));
     put(geo.plate, 'dummy', B); put(geo.trunk, 'dummy', swing); put(geo.arm, 'dummy', mul(swing, mul(move(-2.5, 2, -.005), rotZ(90)))); put(geo.armL, 'dummy', mul(swing, mul(move(2.5, 2, -.005), rotZ(-90))));
