@@ -78,6 +78,11 @@ h3{font-size:17px;font-weight:700;line-height:1.2;margin-bottom:12px}
 .tile .ico{width:128px;height:128px}
 .tile .nm{overflow-wrap:anywhere;hyphens:auto;line-height:1.25;font-size:15px;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.ammopick{position:relative;display:inline-block}.ammopick .ico{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;flex:none}.ammopick .ico.none{border:1px dashed var(--line-hi);border-radius:3px;box-sizing:border-box}
+#ammoBtn{display:flex;align-items:center;gap:8px}
+.ammobox{position:absolute;z-index:20;top:calc(100% + 4px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(336px,calc(100vw - 24px));padding:8px;background:var(--panel);border:1px solid var(--line-hi);border-radius:3px;box-shadow:0 10px 24px #0008}.ammobox[hidden]{display:none}
+.ammobox button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:84px;padding:8px 4px;background:var(--sunk);border:1px solid transparent;border-radius:3px;color:var(--fg);font:inherit;font-size:13px;line-height:1.2;text-align:center;cursor:pointer}
+.ammobox button:hover{border-color:var(--line-hi)}.ammobox button[aria-pressed=true]{background:var(--fg);color:#1d2122}.ammobox i{font-style:normal;font-size:13px;opacity:.75}
 .utag{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--line-hi);border-radius:3px;font-size:13px;line-height:1.4;color:var(--fg);white-space:nowrap}
 .tile .val{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--muted)}
 .tile .val b{font-size:25px;line-height:1.1;font-weight:800;color:var(--fg)}
@@ -426,6 +431,7 @@ html:has(#rg:not([hidden])){overflow:hidden}
         <span class="chipset" id="armorWrap"><label class="lbl" for="armorIn">Target armor</label><input id="armorIn" class="sortsel armorin" type="number" min="0" max="100" step="1" inputmode="numeric"></span><span class="chipset" id="loadWrap"><label class="lbl" for="ammoSel">Loaded with</label><select id="ammoSel" class="sortsel" style="max-width:180px" title="Special ammo applied to every gun that accepts it"></select></span>
         <button class="chip" id="starBtn" type="button" aria-pressed="false" aria-label="Starred"></button>
         <button class="chip" id="craftBtn" type="button" aria-pressed="false" title="Show items with no gunsmith recipe in the gun packs (loot, KubeJS or admin spawn only)">Show uncraftable</button>
+        <button class="chip" id="dualBtn" type="button" aria-pressed="false" title="Only guns that can be held in pairs, with the figures for one in each hand">Dual wield</button>
       </div>
     </div>
     <div id="list"><div class="grid" id="grid"></div><div class="ledger" id="ledger"><table id="tbl"><thead></thead><tbody></tbody></table></div></div>
@@ -534,8 +540,11 @@ try { SPECIAL = localStorage.getItem('armory_ammomod') || (localStorage.getItem(
 const ammoOn = g => !!SPECIAL && g.allowed.includes(SPECIAL);
 const amCache = new Map();
 const baseCache = new Map();
-const baseStats = g => { let b = baseCache.get(g.id); if (!b) baseCache.set(g.id, b = buildStats(g, [])); return b; };
-const amStats = g => { let b = amCache.get(g.id); if (!b) amCache.set(g.id, b = buildStats(g, [SPECIAL])); return b; };
+let TWO = false;   // not kept between visits: the page opens on single guns
+const twoOn = g => TWO && st.tab === 'guns' && dualOk(g);
+const viewStats = (cache, g, ids) => { const two = twoOn(g), k = two ? g.id + '#2' : g.id; let b = cache.get(k); if (!b) cache.set(k, b = buildStats(g, ids(), {}, two ? {dual: true} : undefined)); return b; };
+const baseStats = g => viewStats(baseCache, g, () => []);
+const amStats = g => viewStats(amCache, g, () => [SPECIAL]);
 function effPen(g, on = ammoOn(g)) { return on ? amStats(g).pen : (g.armorIgnore || 0); }
 // Damage and DPS follow the chosen ammo for guns that accept it.
 const dmgOf = (g, on = ammoOn(g)) => g.damage == null ? null : on ? amStats(g).damage : g.damage;
@@ -710,7 +719,7 @@ const COLS = {
     {k: 'rpm', t: 'RPM', n: 1, s: g => g.rpm ? realRpm(g) : null, r: g => g.rpm ? fx(realRpm(g), 0) : '—'},
     {k: 'dps', t: 'DPS', n: 1, s: dpsOf, r: g => withDelta(g, dpsOf, fx(dpsOf(g), 0), 0, 1, '')},
     {k: 'adps', t: 'Effective DPS', n: 1, s: armorDps, r: g => { const v = armorDps(g); return v == null ? '—' : withDelta(g, armorDps, fx(v, 0), 0, 1, ''); }},
-    {k: 'mag', t: 'Mag', n: 1, r: g => fx(g.mag)},
+    {k: 'mag', t: 'Mag', n: 1, s: g => twoOn(g) ? baseStats(g).mag : g.mag, r: g => fx(twoOn(g) ? baseStats(g).mag : g.mag)},
     {k: 'reload', t: 'Reload', n: 1, s: g => reloadOf(g), r: g => reloadOf(g) == null ? '—' : fx(reloadOf(g), 2) + ' s'},
     {k: 'weight', t: 'Kg', n: 1, r: g => fx(g.weight)},
   ],
@@ -745,7 +754,7 @@ function rows() {
   const src = tabSrc(), q = st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const ty = st.type[st.tab];
   const craftOnly = !SHOW_UNCRAFT && !st.star;   // starred items show with or without a recipe
-  let r = src.filter(x => (!st.star || STARS.has(x.id)) && (!ty || x.type === ty) && (!craftOnly || x.recipe) && q.every(t => x.hay.includes(t)));
+  let r = src.filter(x => (!st.star || STARS.has(x.id)) && (!ty || x.type === ty) && (!craftOnly || x.recipe) && (!TWO || st.tab !== 'guns' || dualOk(x)) && q.every(t => x.hay.includes(t)));
   const [k, dir] = st.sort[st.tab];
   const col = COLS[st.tab].find(c => c.k === k);
   const val = x => col && col.s ? col.s(x) : x[k];
@@ -768,6 +777,7 @@ function chips() {
   ensureSlot();
   const src = tabSrc();
   $('f-gun').hidden = st.tab !== 'atts';
+  $('dualBtn').hidden = st.tab !== 'guns';
   if (st.tab === 'atts') {
     const g = GUN_BY_ID[atGun()];
     $('gunBtn').innerHTML = g ? `${ico(g.id, 'sm')}<span class="nm">${esc(g.name)}</span><span class="sub">${esc(PACK[g.pack] || g.pack)}</span><span class="car">▾</span>` : `<span class="ico sm none"></span><span class="nm">Every gun</span><span class="car">▾</span>`;
@@ -1122,7 +1132,7 @@ function gunSheet(g) {
   const bar = spec('Damage', g.damage == null ? '—' : fx(dmgOf(g)), (g.pellets > 1 ? g.pellets + ' × ' + fx(dmgOf(g) / g.pellets, 2) + ' ' : '') + dlt(g, dmgOf, 2, 1, ''))
     + spec('Effective DPS', fx(armorDps(g), 1), ARMOR_PTS + ' armor ' + dlt(g, armorDps, 1, 1, ''))
     + spec('Armor pen', fx(effPen(g) * 100, 0) + '%', dlt(g, effPen, 0, 100, '%'))
-    + spec('Rounds/min', g.rpm ? fx(realRpm(g), 0) : '—', g.rpm && Math.abs(realRpm(g) / g.rpm - 1) > .01 ? fx(g.rpm) + ' in the gun file' : '') + spec('Magazine', fx(g.mag));
+    + spec('Rounds/min', g.rpm ? fx(realRpm(g), 0) : '—', twoOn(g) ? 'both guns' : g.rpm && Math.abs(realRpm(g) / g.rpm - 1) > .01 ? fx(g.rpm) + ' in the gun file' : '') + spec('Magazine', fx(twoOn(g) ? baseStats(g).mag : g.mag), twoOn(g) ? 'two of ' + fx(g.mag) : '');
   return hero(g, `${esc(GTYPE[g.type] || g.type)}, ${esc(g.ammoName || '')}, ${esc(PACK[g.pack] || g.pack)} pack`,
     g.damage != null && g.rpm ? `<button class="btn" type="button" data-gs="gun" data-id="${esc(g.id)}">Build in Gunsmith</button>` : '', bar) + `
   <div class="sec"><h3>${fall ? 'Damage by range' : 'Damage'}</h3>${fall ? `<div class="fall">${fall}</div>` : ''}<div class="specs">
@@ -1239,6 +1249,7 @@ $('armorIn').addEventListener('input', e => {
   table();
 });
 $('starBtn').addEventListener('click', () => { st.star = !st.star; table(); });
+$('dualBtn').addEventListener('click', () => { TWO = !TWO; $('dualBtn').setAttribute('aria-pressed', TWO); table(); });
 $('craftBtn').setAttribute('aria-pressed', SHOW_UNCRAFT);
 $('craftBtn').addEventListener('click', () => {
   SHOW_UNCRAFT = !SHOW_UNCRAFT;
@@ -1251,6 +1262,24 @@ $('craftBtn').addEventListener('click', () => {
   if (SPECIAL && !mods.some(x => x.id === SPECIAL)) SPECIAL = '';
   $('ammoSel').innerHTML = '<option value="">None</option>' + mods.map(x => `<option value="${esc(x.id)}">${esc(x.name.replace(/ Ammo$/, ''))} · ${x.guns.length} guns</option>`).join('');
   $('ammoSel').value = SPECIAL;
+  {
+    const sel = $('ammoSel'), wrap = document.createElement('span'); wrap.className = 'ammopick'; sel.hidden = true;
+    wrap.innerHTML = '<button class="chip" type="button" id="ammoBtn" aria-expanded="false" title="Special ammo applied to every gun that accepts it"></button><div class="ammobox" id="ammoBox" role="group" aria-label="Special ammo" hidden></div>';
+    sel.after(wrap);
+    const btn = wrap.firstChild, box = wrap.lastChild, short = x => x.name.replace(/ Ammo$/, '');
+    const face = id => id ? ico(id) : '<span class="ico none"></span>';
+    const draw = () => {
+      const m = mods.find(x => x.id === sel.value);
+      btn.innerHTML = face(sel.value) + `<span>${m ? esc(short(m)) : 'None'}</span>`;
+      box.innerHTML = [{id: '', name: 'None'}, ...mods].map(x => `<button type="button" data-v="${esc(x.id)}" aria-pressed="${x.id === sel.value}">${face(x.id)}<span>${esc(short(x))}</span><i>${x.guns ? x.guns.length + ' guns' : 'plain rounds'}</i></button>`).join('');
+    };
+    const show = on => { box.hidden = !on; btn.setAttribute('aria-expanded', on); box.style.left = '0px'; if (on) { const over = box.getBoundingClientRect().right - (document.documentElement.clientWidth - 8); if (over > 0) box.style.left = -over + 'px'; } };
+    btn.addEventListener('click', () => show(box.hidden));
+    box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel.value = b.dataset.v; sel.dispatchEvent(new Event('change')); draw(); show(false); btn.focus(); });
+    document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) show(false); });
+    wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) { e.stopPropagation(); show(false); btn.focus(); } });
+    draw();
+  }
   $('ammoSel').addEventListener('change', () => {
     SPECIAL = $('ammoSel').value; amCache.clear();
     try { localStorage.setItem('armory_ammomod', SPECIAL); } catch (err) {}
@@ -1402,7 +1431,7 @@ function buildStats(g, ids, en, opt) {
     speed: Math.max(1, (g.speed || 300) + A('speed')) * 2 * applyMods(1, C('ammo_speed')),
     pierce: applyMods(g.pierce || 1, C('pierce')) + EN.punch_through.per * (en.punch_through || 0), keep: EN.bullet_retention.per * (en.bullet_retention || 0), knockback: applyMods((g.knockback || 0) + A('knockback'), C('knockback')),
     spread, ads: Math.max(0, applyMods(g.aim == null ? 0.25 : g.aim, C('ads').concat(C('ads_addend')))),
-    heat: g.heat || null, charge: chg ? chg.time : 0, chargeOverlap: !!(chg && chg.cooldown), dual,
+    heat: g.heat || null, charge: chg ? chg.time / two : 0, chargeOverlap: !!(chg && chg.cooldown), dual,
     bolt: g.boltFree === mode ? 0 : (g.boltT || 0) / two, boltHip: (g.boltHip || 0) / two, rest: (g.rest || 0) / two, delay: g.delay || 0,
     burst: mode === 'burst' && g.burstT ? {n: Math.max(1, g.burst || 3), both: g.salvo || 1, gap: 60 / g.burstT[0] / two, every: g.burstT[1] / two} : null,
     slow, reload: reloadTime(g, mode, mag / two, lvl, ids.some(i => (ATT_BY_ID[i] || {}).type === 'scope')) * slow,
@@ -2375,7 +2404,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
       let t = Math.max(S.next, now - dt); if (b.charge) { if (S.chargeAt === null) S.chargeAt = t + b.charge; if (now < S.chargeAt) break; t = S.chargeAt; S.chargeAt = null; }
       if (b.delay) S.late.push(t + b.delay); else shoot(t); S.left = Math.max(0, S.left - 1); // a burst keeps its own count, so letting go or running dry never breaks its rhythm
       const last = S.ammo <= 0 && !inv0(), hc = b.heat;
-      S.gap = nextShot(hipBolt(b, S.ads > .5), bd ? bd.n * bd.both - 1 - S.left : 0, last, hc ? mix(hc.rpmMin, hc.rpmMax, heatK()) : 1); S.next = t + S.gap - (b.charge && !b.burst ? b.charge : 0);
+      S.gap = nextShot(hipBolt(b, S.ads > .5), bd ? bd.n * bd.both - 1 - S.left : 0, last, hc ? mix(hc.rpmMin, hc.rpmMax, heatK()) : 1); S.next = t + S.gap - (b.charge && !b.burst ? b.charge : 0); S.cycle = hc ? S.gap : perShot(hipBolt(b, S.ads > .5));
     }
     while (S.late.length && now >= S.late[0]) { const t = S.late.shift(); if (S.ammo > 0 || inv0()) shoot(t); }   // guns whose script holds the round back
     // the camera follows the recoil spline of the last shot; what it has not given back yet stays as climb
@@ -2492,7 +2521,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     const b = $('rgBar'), t = S.bar ? now - S.bar.t : 9; b.hidden = !(t >= 0 && t < 3); if (!b.hidden) { b.textContent = `Target Dummy: ${+S.bar.v.toFixed(1)} DPS`; b.style.opacity = Math.min(1, 3 - t); }
     hud();
   }
-  const dps = () => { const g = (S.gap || gapNow()) / (S.two ? 2 : 1); return S.first === null ? 0 : S.dmg / Math.max(S.lastAt - S.first + g, g); };
+  const dps = () => { const g = (S.cycle || gapNow()) / (S.two ? 2 : 1); return S.first === null ? 0 : S.dmg / Math.max(S.lastAt - S.first + g, g); };
   let shown = '';
   function hud(force) {
     const now = clock(), hot = now < S.hot, st = S.stance === 'run' ? 'Running' : STANCES.find(s => s[0] === S.stance)[1], z = S.ads > .5 && S.zooms ? fx(S.zooms[S.zoomI], 2) + '×' : '';

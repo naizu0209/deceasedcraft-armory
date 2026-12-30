@@ -10,6 +10,7 @@ Drag to turn, pinch or use + and - to zoom (the wheel zooms after a click on the
 
 ## Lists
 
+- Dual wield: the button on the Guns tab keeps only the guns that can be held in pairs and shows their figures with one in each hand.
 - Star: open an item and press the star. The star button above the list shows only those, and starred guns come first when you choose a gun in the Gunsmith.
 - RPM is the real pace, with the bolt or pump included. Reload is from empty to ready.
 
