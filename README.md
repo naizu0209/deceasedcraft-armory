@@ -52,7 +52,7 @@ Bullets stop at blocks and leave a hole. The white steel targets are the target 
 
 Inspect plays the gun's own clip from its pack, with separate clips for an empty gun and larger magazines where the pack has them. Firing, aiming or reloading stops it. Seven guns have none: EF46, handgun, lunge mine, M2-2 and Wex of `bf1`, BQ01 and T70TH of `rebel`.
 
-On phones the range is played sideways. Android browsers go full screen and turn by themselves; Safari on iPhone does not allow that, so it asks to turn the phone. The boards work with the crosshair: shoot - or +. The ring on the left walks, pushed forward past its edge it runs. The round buttons on the right are pictures, and the Controls board says what each one does. Hold the trigger and drag to turn the gun while it fires.
+On phones the range is played sideways. Android browsers go full screen and turn by themselves; Safari on iPhone does not allow that, so it asks to turn the phone. The boards work with the crosshair: shoot - or +. The ring on the left walks, pushed forward past its edge it runs. The round buttons on the right are pictures, and the Controls board says what each one does. Hold the trigger and drag to turn the gun while it fires. With a gun in each hand the one trigger fires both; aiming lowers the left gun and fires the right one alone.
 
 Damage, fire rate, burst rhythm, spread, recoil, reload times and animations come from the TaCZ gun packs of the modpack; the wobble and the damage numbers of the dummy follow the dummy mod of the modpack.
 
