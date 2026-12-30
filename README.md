@@ -22,6 +22,40 @@ Drag to turn, pinch or use + and - to zoom (the wheel zooms after a click on the
 - When you choose a part, Sort by shows what each one does to this build.
 - Materials adds up the gun and its parts.
 
+## Shooting range
+
+The Range tab. It uses the build that is in Gunsmith, with its attachments, fire mode and dual wield, and opens straight into the range.
+
+Two boards hang on the wall beside the lane. The left one lists the main keys. The right one sets the distance, 5 to 120 m: look at a number and click it; this costs no ammo and does not count as a shot. "Leave range" on the same board goes back to the tab you came from.
+
+When the page is opened from a web site, a bar shows how much is still to download (about 1.2 MB the first time, about 0.25 MB for each new gun). If the download stops, use Try again.
+
+| Key | Action |
+|---|---|
+| Mouse | Look, left fires or presses a sign, right aims |
+| W A S D | Move, Shift sneak, Space jump, C prone |
+| Q, or W twice | Run until you stop going forward |
+| R, G | Reload, fire mode |
+| N | Inspect the gun (the modpack's own key) |
+| Wheel | Move the dummy; change zoom while aiming (or V) |
+| T, M | Reset the count, sound on or off |
+| Esc | Free the mouse, again to go back |
+
+The range is built from square blocks: a covered stand, a gravel lane with a white line every 10 blocks (yellow at 50 and 100), concrete walls and a sandbag backstop at 125 blocks. 1 m is 1 block.
+
+A wooden fence closes the doorway of the stand. Every distance, on the board and on the signs, counts from 0 m right up against it. You start 6 m behind it, where both boards are in view, so "Distance" in the figures, which is your real distance to the dummy, first reads 6 m more. The fence is one block high for walking, so a jump clears it; in Minecraft a fence counts as one and a half. Bullets pass through it, as TaCZ sets for fences.
+
+Running is 5.6 m/s against 4.3 m/s walking. Aiming, reloading and firing hold it back, and the gun fires only after its own sprint delay. Ctrl, the run key of the game, is not used because Ctrl and W together close a browser tab. Ten guns of `bf1` have no running clip.
+Bullets stop at blocks and leave a hole. The white steel targets are the target block of TaCZ: they fall when hit and stand up after 5 seconds. Only hits on the dummy count in the figures. The dummy wears no armor.
+
+Inspect plays the gun's own clip from its pack, with separate clips for an empty gun and larger magazines where the pack has them. Firing, aiming or reloading stops it. Seven guns have none: EF46, handgun, lunge mine, M2-2 and Wex of `bf1`, BQ01 and T70TH of `rebel`.
+
+On phones the range is played sideways. Android browsers go full screen and turn by themselves; Safari on iPhone does not allow that, so it asks to turn the phone. Tap a board to bring it closer, then tap a number. The ring on the left walks, pushed forward past its edge it runs; Jump clears the fence.
+
+Damage, fire rate, burst rhythm, spread, recoil, reload times and animations come from the TaCZ gun packs of the modpack; the wobble and the damage numbers of the dummy follow the dummy mod of the modpack.
+
+The blocks, the sandbag dummy, the arms, the lettering, the footsteps, impacts and explosions are drawn and computed for this page. Nothing in `range` is taken from Minecraft. The Suffuse pack credits its sounds to others, so its 46 guns use computed sounds here, timed by the animations of the guns.
+
 ## Damage and DPS
 
 - Damage follows the gun's distance table, as in the game: the first step replaces the plain figure in the gun file, and parts that add effective range lengthen only that first step.
@@ -34,6 +68,7 @@ Drag to turn, pinch or use + and - to zoom (the wheel zooms after a click on the
 |---|---|
 | `index.html` | The built page |
 | `models/` | 3D models, loaded one at a time when an item is opened |
+| `range/` | Guns, sounds and pictures of the shooting range, loaded one gun at a time |
 | `template.html` | Page source with a `__DATA__` placeholder |
 | `tacz.json` | Extracted data (guns, attachments, ammo, icons, pack version, enchantments) |
 | `data.json` | City Item Guide data used here, with ingredient icons |
@@ -54,5 +89,7 @@ The models, textures and icons of guns, attachments and ammo belong to the autho
 | Rebel Gun Pack | DianDaoFish |
 | [GZ (The Division Park)](https://tacwiki.mcma.club/zh/) | youde79 |
 | [Gucci Attachments](https://space.bilibili.com/407541278) | Koei |
+
+The shooting range also uses the animations of these packs, the sounds of all but Suffuse, and the muzzle flashes, crosshair and steel target of TaCZ and its packs.
 
 If you are one of the authors and want something changed or removed, please open an issue.

@@ -292,7 +292,7 @@ footer{padding:16px 20px;font-size:13px;color:var(--muted)}footer a{color:var(--
 }
 @media (max-width:560px){
   .pkhead h3{flex:1}.pkhead input{order:1;flex-basis:100%}#pkSortL,#pkCraft{order:2}#pkSortL{font-size:0;gap:0}
-  .top{padding:0 16px;flex-wrap:wrap}.top h1{font-size:28px;padding:8px 0 4px}.tabs{order:1;flex:1 0 100%;margin-inline:-8px;padding-top:2px;gap:0}.tabs button{flex:1 0 auto;justify-content:center;font-size:16px;padding:0 10px 4px;min-height:48px}.tabs small{display:none}
+  .top{padding:0 16px;flex-wrap:wrap}.top h1{font-size:28px;padding:8px 0 4px}.tabs{order:1;flex:1 0 100%;margin-inline:-8px;padding-top:2px;gap:0}.tabs button{flex:1 0 auto;justify-content:center;font-size:16px;padding:0 6px 4px;min-height:48px}.tabs small{display:none}
   .cat{padding:14px 16px 28px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile .art{height:132px}
@@ -347,6 +347,14 @@ html:has(#rg:not([hidden])){overflow:hidden}
 #rgTurn{display:none}#rg.tall #rgTurn{display:grid;place-content:center;justify-items:center;gap:24px;position:absolute;inset:0;z-index:2;padding:24px;background:#1c1c1c;text-align:center}#rg.tall #rgTurn button{width:200px;height:48px}
 #rgStick{display:none}#rg.touch.on #rgStick{display:block;position:absolute;left:max(24px,env(safe-area-inset-left));bottom:calc(152px + 26*var(--s));width:120px;height:120px;border-radius:50%;border:var(--s) solid #ffffffb0;background:#00000040;box-sizing:border-box;touch-action:none}#rgStick i{position:absolute;left:calc(50% - 24px);top:calc(50% - 24px);width:48px;height:48px;border-radius:50%;background:#ffffffb0;pointer-events:none}#rgStick.far{border-color:#ffffa0}#rgStick.far i{background:#ffffa0}
 @media (max-height:520px){#rg.touch.on #rgStick{bottom:calc(26*var(--s))}#rg.touch #rgStat{top:12px;bottom:auto;min-width:0}#rg.touch #rgStat h3{display:none}#rg.touch.read #rgStat{visibility:hidden}}
+/* the wait before the range: the page's own look, since the range's pictures and font are still on their way */
+#rgLoad{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;color:var(--fg);font:16px/1.4 var(--f);font-stretch:88%;text-shadow:none;background-color:var(--bg);background-image:radial-gradient(#0009 1.6px,transparent 2.2px),radial-gradient(90% 80% at 50% 0,#59666a,#2b3132 72%);background-size:24px 24px,100% 100%;animation:rgin .01s .2s both}
+@keyframes rgin{from{opacity:0}}
+#rgLoad img{width:192px;height:192px;filter:drop-shadow(0 10px 6px #0008)}#rgLoad h2{font-size:32px}
+#rgLoad [role=progressbar]{width:min(320px,80vw);height:12px;background:var(--bg);border:1px solid var(--line-hi);border-radius:var(--r);overflow:hidden}#rgLoad [role=progressbar] i{display:block;height:100%;width:0;background:var(--crate-hi)}
+#rgLoad p{min-height:1.4em}#rgLoad>div:last-child{display:flex;gap:8px;margin-top:4px}
+#rg #rgLoad button{width:auto;height:auto;min-height:44px;padding:0 20px;background:var(--panel);border:1px solid var(--line-hi);border-radius:var(--r);color:var(--fg);font-weight:600}#rg #rgLoad button:hover{border-color:var(--fg);background:var(--panel)}#rg #rgLoad button:focus-visible{outline:2px solid var(--fg);outline-offset:2px;background:var(--panel)}#rg #rgLoad [data-l=retry]{background:var(--signal);border-color:var(--signal);color:var(--on-signal)}
+@media (max-height:520px){#rgLoad img{width:128px;height:128px}#rgLoad{gap:6px}#rgLoad h2{font-size:26px}}
 </style>
 </head>
 <body>
@@ -357,6 +365,7 @@ html:has(#rg:not([hidden])){overflow:hidden}
     <button role="tab" id="tab-atts" data-tab="atts" aria-selected="false">Attachments</button>
     <button role="tab" id="tab-ammo" data-tab="ammo" aria-selected="false">Ammo</button>
     <button role="tab" id="tab-sim" data-tab="sim" aria-selected="false">Gunsmith</button>
+    <button role="tab" id="tab-range" aria-selected="false" aria-haspopup="dialog" title="Shoot the build that is in Gunsmith"><img class="ti" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAABMUlEQVR42mNkIANo6xv8xyZ+9eIFRlLNYiTH4iN7N2GVt3H2I9khjKRYjstibA4h1hGM5FgO8yk6QFdDjCOYqGU5utyRvZtwphWiQwCX5fjSwMuXrxhuXzlBdEgwEZsGYJa/fPkKp5ojezcxiIuL4Q0lokMA2ffYfP4y1gtFvfjibThDCl8oMJFTDqBbjkuMGECWA2BArseeQa7HnhIjKHMANQALJZoflRyk2AFkhQBygoMnvPPvyHIA0eUAoTKAnBxAUgigO4QYy6lSF5BSFJNTHxAMgasXLzCil/HUsnxQVMdEZ8PWaA2iKiOY2luWAv/LZhxgpGo5EG8pwFA24wCjjbMf/iZZtMZ/qiXCWWVe/yktbNK6tjFSXGJt6Ir435Xh8J/aahloZSCxega8MgIAZwCuepzAkQgAAAAASUVORK5CYII=">Range</button>
   </div>
   <span class="ver by">Made by <b>naizu0209</b></span><span class="ver">Modpack <b id="packVer"></b></span>
 </header>
@@ -380,7 +389,7 @@ html:has(#rg:not([hidden])){overflow:hidden}
       </div>
     </div>
     <div id="list"><div class="grid" id="grid"></div><div class="ledger" id="ledger"><table id="tbl"><thead></thead><tbody></tbody></table></div></div>
-    <footer><p class="made">Made by naizu0209</p>Free, unofficial fan tool. Gun and attachment models, textures and icons belong to the authors of the TaCZ gun packs and are used under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, converted to a web format: <a href="https://tacwiki.mcma.club/zh/" target="_blank" rel="noopener">TaCZ default pack</a> by TACZ Dev Team; <a href="https://space.bilibili.com/5041875/dynamic" target="_blank" rel="noopener">BF1 (Apocalypse)</a> by Amethy, Rebel-D, Hidocmatn and others; Suffuse by Suffuse GunSmoke Dev Team; Rebel Gun Pack by DianDaoFish; <a href="https://tacwiki.mcma.club/zh/" target="_blank" rel="noopener">GZ (The Division Park)</a> by youde79; <a href="https://space.bilibili.com/407541278" target="_blank" rel="noopener">Gucci Attachments</a> by Koei. Data comes from the DeceasedCraft modpack.</footer>
+    <footer><p class="made">Made by naizu0209</p>Free, unofficial fan tool. Gun and attachment models, textures and icons belong to the authors of the TaCZ gun packs and are used under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, converted to a web format: <a href="https://tacwiki.mcma.club/zh/" target="_blank" rel="noopener">TaCZ default pack</a> by TACZ Dev Team; <a href="https://space.bilibili.com/5041875/dynamic" target="_blank" rel="noopener">BF1 (Apocalypse)</a> by Amethy, Rebel-D, Hidocmatn and others; Suffuse by Suffuse GunSmoke Dev Team; Rebel Gun Pack by DianDaoFish; <a href="https://tacwiki.mcma.club/zh/" target="_blank" rel="noopener">GZ (The Division Park)</a> by youde79; <a href="https://space.bilibili.com/407541278" target="_blank" rel="noopener">Gucci Attachments</a> by Koei. The blocks, dummy, lettering and other sounds of the shooting range are made for this page. Not affiliated with Mojang or Microsoft. Data comes from the DeceasedCraft modpack.</footer>
   </section>
   <aside class="detail" id="detail" aria-label="Selected item"><button class="back" id="backBtn" type="button">← Back to the list</button><div id="sheet"></div></aside>
 </main>
@@ -397,11 +406,11 @@ html:has(#rg:not([hidden])){overflow:hidden}
     <div class="chipset seg" id="simBuilds" aria-label="Builds"></div>
     <div class="chipset" id="simTools"><button class="chip" id="simImp" type="button" aria-haspopup="dialog">Import</button><button class="chip" id="simExp" type="button" aria-haspopup="dialog">Export</button><button class="chip" id="simDel" type="button">Delete</button></div>
     <div class="slots" id="simAtts"></div>
-    <div class="stagebar"><div id="simGunOpts"></div><button class="chip" id="simRange3d" type="button" hidden>Shooting range</button><select id="simBest" class="chip" aria-label="Suggest parts"></select><button class="chip" id="simClear" type="button">Clear attachments</button></div>
+    <div class="stagebar"><div id="simGunOpts"></div><select id="simBest" class="chip" aria-label="Suggest parts"></select><button class="chip" id="simClear" type="button">Clear attachments</button></div>
   </div></div>
   <div class="crate" id="simKey"></div>
   <div class="simgrid" id="simGrid"></div>
-  <footer><p class="made">Made by naizu0209</p>Free, unofficial fan tool. Gun and attachment models, textures and icons belong to the authors of the TaCZ gun packs and are used under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, converted to a web format: <a href="https://tacwiki.mcma.club/zh/" target="_blank" rel="noopener">TaCZ default pack</a> by TACZ Dev Team; <a href="https://space.bilibili.com/5041875/dynamic" target="_blank" rel="noopener">BF1 (Apocalypse)</a> by Amethy, Rebel-D, Hidocmatn and others; Suffuse by Suffuse GunSmoke Dev Team; Rebel Gun Pack by DianDaoFish; <a href="https://tacwiki.mcma.club/zh/" target="_blank" rel="noopener">GZ (The Division Park)</a> by youde79; <a href="https://space.bilibili.com/407541278" target="_blank" rel="noopener">Gucci Attachments</a> by Koei. Data comes from the DeceasedCraft modpack.</footer>
+  <footer><p class="made">Made by naizu0209</p>Free, unofficial fan tool. Gun and attachment models, textures and icons belong to the authors of the TaCZ gun packs and are used under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, converted to a web format: <a href="https://tacwiki.mcma.club/zh/" target="_blank" rel="noopener">TaCZ default pack</a> by TACZ Dev Team; <a href="https://space.bilibili.com/5041875/dynamic" target="_blank" rel="noopener">BF1 (Apocalypse)</a> by Amethy, Rebel-D, Hidocmatn and others; Suffuse by Suffuse GunSmoke Dev Team; Rebel Gun Pack by DianDaoFish; <a href="https://tacwiki.mcma.club/zh/" target="_blank" rel="noopener">GZ (The Division Park)</a> by youde79; <a href="https://space.bilibili.com/407541278" target="_blank" rel="noopener">Gucci Attachments</a> by Koei. The blocks, dummy, lettering and other sounds of the shooting range are made for this page. Not affiliated with Mojang or Microsoft. Data comes from the DeceasedCraft modpack.</footer>
 </main>
 
 <div id="rg" role="dialog" aria-modal="true" aria-label="Shooting range" hidden>
@@ -414,6 +423,7 @@ html:has(#rg:not([hidden])){overflow:hidden}
   <div id="rgTouch"><button type="button" data-t="leave">Leave</button><button type="button" data-t="mode">Mode</button><button type="button" data-t="inspect">Inspect</button><button type="button" data-t="reload">Reload</button><button type="button" data-t="aim" aria-pressed="false">Aim</button><button type="button" data-t="fire">Fire</button><button type="button" data-t="jump">Jump</button></div>
   <div id="rgStick" role="group" aria-label="Walk; push past the ring to run"><i></i></div>
   <p id="rgNote" role="status"></p>
+  <div id="rgLoad" hidden><img alt=""><h2></h2><div role="progressbar" aria-label="Download" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div><p></p><div><button type="button" data-l="retry" hidden>Try again</button><button type="button" data-l="back">Back</button></div></div>
   <div id="rgTurn"><p>Turn your phone sideways</p><button type="button">Leave</button></div>
 </div>
 
@@ -1837,8 +1847,28 @@ const RG = (() => {
   window.RGBASE = o => { BASE = o; }; window.RGLENS = o => { LENS = o; }; window.RGGUN = o => { GD[o.id] = o; };
   const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.append(s); });
   const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  // from a web server the files are read in pieces, so that the wait can be shown; opened from the disk, a browser only accepts a script tag
+  const WEB = /^http/.test(location.protocol), SIZE = (D.m3 || {}).size || {}; let loads = [];
+  async function fetched(name) {
+    const url = 'range/' + name + '.js'; if (!WEB) return script(url);
+    if (loads.every(l => l.done)) loads = []; const l = {want: (SIZE[name] || 0) * 1024, got: 0}; loads.push(l); progress();
+    try {
+      const res = await fetch(url); if (!res.ok) throw new Error(url); const rd = res.body.getReader(), parts = [];
+      for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); l.got += value.length; progress(); }
+      const u = URL.createObjectURL(new Blob(parts, {type: 'text/javascript'})); try { await script(u); } finally { URL.revokeObjectURL(u); }
+    } finally { l.done = true; l.want = l.got; progress(); }
+  }
+  const wait = $('rgLoad'), waitP = wait.querySelector('p'), waitB = wait.querySelector('[role]');
+  function progress() {
+    if (!S || S.ready || S.failed || !WEB) return; const got = loads.reduce((n, l) => n + l.got, 0), want = loads.reduce((n, l) => n + Math.max(l.want, l.got), 0), k = want ? got / want : 0, kb = n => Math.round(n / 1024).toLocaleString('en-US');
+    waitB.hidden = false; waitB.firstElementChild.style.width = k * 100 + '%'; waitB.setAttribute('aria-valuenow', Math.round(k * 100)); waitP.textContent = k < 1 ? `Downloading ${kb(got)} of ${kb(want)} KB` : 'Setting up the range';
+  }
+  function waiting(g) {
+    wait.hidden = false; const im = wait.querySelector('img'); im.hidden = !ICONS[g.id]; if (ICONS[g.id]) im.src = ICONS[g.id]; wait.querySelector('h2').textContent = g.name; waitP.removeAttribute('role'); waitP.textContent = 'Setting up the range'; waitB.hidden = true; wait.querySelector('[data-l=retry]').hidden = true; wait.querySelector('[data-l=back]').focus({preventScroll: true});
+  }
+  function failed(why) { S.failed = true; waitB.hidden = true; waitP.setAttribute('role', 'alert'); waitP.textContent = why === 'webgl' ? 'This browser cannot draw 3D, so the shooting range is not available.' : WEB ? 'The download stopped. Check your connection and try again.' : 'The game files did not load. Keep the "range" folder next to index.html.'; wait.querySelector('[data-l=retry]').hidden = why === 'webgl'; }
   const files = () => ready = ready || (async () => {
-    await Promise.all([script('range/base.js'), script('range/lens.js')]);
+    await Promise.all([fetched('base'), fetched('lens')]);
     const f = new FontFace('MCRange', bytes(BASE.font)); document.fonts.add(await f.load());
     await Promise.all(Object.entries(BASE.img).map(async ([k, s]) => { const i = new Image(); i.src = s; await i.decode(); BASE.img[k] = i; }));
     for (const k of ['btn', 'btnh', 'btnx', 'bar', 'sel', 'cross', 'hit', 'dirt']) root.style.setProperty('--i-' + k, `url(${BASE.img[k].src})`);
@@ -1846,7 +1876,7 @@ const RG = (() => {
     if (!init()) throw new Error('webgl');
   })().catch(e => { ready = null; throw e; });
   async function gunFile(id) {
-    if (!GD[id]) await script('range/' + id.replace(':', '__') + '.js'); const r = GD[id]; if (r.ix) return r;
+    if (!GD[id]) await fetched(id.replace(':', '__')); const r = GD[id]; if (r.ix) return r;
     r.ix = {}; r.bones = r.bones.map(([n, o, C, R], i) => { r.ix[n] = i; return {n, o, C: from34(C), R: from34(R), p: [R[3], R[7], R[11]]}; });
     for (const b of r.bones) { b.B = move(...b.p.map(v => -v)); b.W = mul(b.o < 0 ? ID : r.bones[b.o].W, mul(b.C, mul(b.R, b.B))); b.I = inv(b.W); }
     r.cube = []; for (const [b, n] of r.cubes) for (let i = 0; i < n; i++) r.cube.push(b);
@@ -2014,12 +2044,13 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     S = {g, pos: [0, 0, 0], vy: 0, yaw: 0, pitch: 0, ads: 0, keys: {}, joy: null, want: false, spr: false, spT: 0, tapW: -9, mv: [], w0: 0, down: false, click: -9, left: 0, next: 0, chargeAt: null, rl: null, heat: 0, heatT: 0, hot: 0, kick: 0, walk: 0, bob: 0, curve: null, run: false, stance: 'stand', zoomI: 0, shots: [], parts: [], holes: [], nums: [], wait: [], late: [], sq: [], flash: 0, mdl: null, R: null, main: [], shotT: -9, dm: {a: 0, sh: 0, tick: -1}, pl: PLATES.map(([x, z]) => ({x, z, rot: 0, up: 0})), rand: rng(Date.now() & 0xffffffff)};
     setMode(); S.ammo = S.b.mag; clear();
     root.hidden = false; upright(); wide(); for (const e of document.querySelectorAll('body>.top,body>main')) e.inert = true; gui();
-    $('rgSlot').innerHTML = ico(g.id); aimAt(); pause(); say('Loading the game files…'); const me = S, miss = [];
-    try { await files(); } catch (e) { if (S === me) { S.failed = true; say((e.message === 'webgl' ? 'This browser cannot draw 3D, so the shooting range is not available.' : 'The game files did not load. Keep the "range" folder next to index.html.') + (touch ? ' Tap to go back.' : ' Click to go back.')); } return; }
-    await Promise.all([V3.model(g.id, SIM.att).then(m => { me.m = m; }, () => miss.push('The 3D model of this gun did not load.')), gunFile(g.id).then(r => { me.r = r; }, () => miss.push('The sounds and animations of this gun did not load.'))]);
+    $('rgSlot').innerHTML = ico(g.id); aimAt(); pause(); say(''); waiting(g); const me = S, miss = [];
+    const gun = Promise.all([V3.model(g.id, SIM.att).then(m => { me.m = m; }, () => miss.push('The 3D model of this gun did not load.')), gunFile(g.id).then(r => { me.r = r; }, () => miss.push('The sounds and animations of this gun did not load.'))]);
+    try { await files(); } catch (e) { if (S === me) failed(e.message); return; }
+    await gun; if (WEB && miss.length) { if (S === me) failed(); return; }
     const sc = me.m && me.m.att.scope; if (sc && LENS[sc] && !lens[sc]) try { lens[sc] = await V3.unpack(LENS[sc]); } catch (e) {}
     if (S !== me) return; tidy(me); if (me.m) { S.mdl = me.m; S.R = me.r || null; S.lens = lens[sc] || null; poses(S.mdl); } else S.R = me.r || null;
-    S.ready = true; drawn = ''; drawSteps(); if (miss.length) toast(miss.join(' ')); hud(true); start();
+    S.ready = true; wait.hidden = true; drawn = ''; drawSteps(); if (miss.length) toast(miss.join(' ')); hud(true); start();
   }
   // drop the sounds and graphics memory of the guns shown before
   let held = new Set();
@@ -2366,11 +2397,13 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
   cv.addEventListener('pointermove', e => { if (tp && tp[0] === e.pointerId && S) { const x = e.clientX - tp[1], y = e.clientY - tp[2], m = tp[3] + Math.hypot(x, y); if (m > 8) S.turn = null; look(x, y, .22); tp = [e.pointerId, e.clientX, e.clientY, m]; } }); cv.addEventListener('pointerup', e => { if (tp && S && S.run && tp[3] < 8) tap(e); tp = null; }); cv.addEventListener('pointercancel', () => { tp = null; });
   $('rgTouch').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b || !S || !S.run) return; e.preventDefault(); const k = b.dataset.t; if (k === 'fire') { b.setPointerCapture(e.pointerId); trigger(true); } else if (k === 'jump') { b.setPointerCapture(e.pointerId); S.hop = true; } else if (k === 'aim') { S.rmb = !S.rmb; b.setAttribute('aria-pressed', S.rmb); } else if (k === 'reload') reload(clock()); else if (k === 'mode') nextMode(); else if (k === 'inspect') inspect(clock()); else if (k === 'leave') close(); });
   for (const k of ['pointerup', 'pointercancel']) $('rgTouch').addEventListener(k, e => { if (!S) return; const k = e.target.dataset.t; if (k === 'fire') S.down = false; else if (k === 'jump') S.hop = false; });
+  wait.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.dataset.l === 'retry' ? open(opener) : close(); });
   $('rgTurn').addEventListener('click', e => { if (e.target.closest('button')) close(); else wide(); });
   new ResizeObserver(() => { if (S) { gui(); upright(); if (!S.run) draw(); } }).observe(root); if (touch) root.classList.add('touch');
   return {open, close, start, pause, get s() { return S; }, step, draw, shoot, land, dps, trigger, reload, inspect, inspecting, setRange, boltT, gapNow, set last(v) { last = v; }, clock};
 })();
-$('simRange3d').addEventListener('click', e => RG.open(e.currentTarget));
+// the Range tab opens the build that is on the Gunsmith tab; leaving goes back to the tab you came from
+$('tab-range').addEventListener('click', e => { initSim(); RG.open(e.currentTarget); });
 
 setTab(h === 'sim' ? 'sim' : st.tab);
 </script>
