@@ -358,15 +358,15 @@ footer{padding:16px 20px;font-size:13px;color:var(--muted)}footer a{color:var(--
 #rgNote{position:absolute;left:50%;top:calc(50% + 14*var(--s));transform:translateX(-50%);width:max-content;max-width:92%;padding:calc(2*var(--s)) calc(4*var(--s));text-align:center;background:#000a;pointer-events:none}#rgNote:empty{display:none}
 #rg button{font:inherit;color:#e0e0e0;text-shadow:inherit;height:calc(20*var(--s));padding:0 calc(4*var(--s));border:0;border-radius:0;background:var(--i-btn) 0 0/100% 100%;image-rendering:pixelated;cursor:pointer;min-height:0;width:100%;letter-spacing:0;position:relative;box-sizing:border-box}
 #rg button:hover,#rg button:focus-visible{background-image:var(--i-btnh);color:#ffffa0;outline:0}
-#rgTouch{display:none}#rg.read :is(#rgHud,#rgHud2){visibility:hidden}#rg:not(.two) :is([data-t=left],.f2),#rg.two .f1{display:none}
-#rg.touch.on #rgTouch{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));touch-action:none}
-#rg.touch #rgTouch button{height:48px;padding:0;font-size:max(12px,calc(6*var(--s)));background-size:100% 100%}#rg.touch #rgTouch [data-t=fire]{grid-column:1/-2;height:72px}#rg.touch #rgTouch [data-t=jump]{height:72px}#rgTouch [aria-pressed=true]{color:#ffffa0}
+#rg:not(.two) :is([data-t=left],.f2),#rg.two .f1{display:none}
+
+
 #rg.touch #rgHud,#rg.touch #rgBar{margin-bottom:152px}#rg.touch #rgStat{left:auto;right:var(--s);bottom:auto;top:12px;font-size:max(12px,calc(6*var(--s)));line-height:1.2}
-@media (max-height:520px){#rg.touch.on #rgTouch{left:auto;width:300px}#rg.touch #rgHud,#rg.touch #rgBar{margin-bottom:0}#rg.touch #rgHud{right:316px}#rg.touch #rgBar{right:320px}#rg.touch.on #rgTouch{grid-template-columns:repeat(4,minmax(0,1fr))}#rg.touch #rgTouch button{font-size:13px}#rg.touch #rgTouch [data-t=leave]{position:fixed;top:12px;right:max(12px,env(safe-area-inset-right));width:84px}#rg.touch #rgStat{top:auto;right:auto;left:12px;bottom:calc(25*var(--s))}}
+@media (max-height:520px){#rg.touch #rgHud,#rg.touch #rgBar{margin-bottom:0}#rg.touch #rgHud{right:316px}#rg.touch #rgBar{right:320px}#rg.touch #rgStat{top:auto;right:auto;left:12px;bottom:calc(25*var(--s))}}
 html:has(#rg:not([hidden])){overflow:hidden}
 #rgTurn{display:none}#rg.tall #rgTurn{display:grid;place-content:center;justify-items:center;gap:24px;position:absolute;inset:0;z-index:2;padding:24px;background:#1c1c1c;text-align:center}#rg.tall #rgTurn button{width:200px;height:48px}
 #rgStick{display:none}#rg.touch.on #rgStick{display:block;position:absolute;left:max(24px,env(safe-area-inset-left));bottom:calc(152px + 4*var(--s));width:120px;height:120px;border-radius:50%;border:var(--s) solid #ffffffb0;background:#00000040;box-sizing:border-box;touch-action:none}#rgStick i{position:absolute;left:calc(50% - 24px);top:calc(50% - 24px);width:48px;height:48px;border-radius:50%;background:#ffffffb0;pointer-events:none}#rgStick.far{border-color:#ffffa0}#rgStick.far i{background:#ffffa0}
-@media (max-height:520px){#rg.touch.on #rgStick{bottom:max(24px,env(safe-area-inset-bottom))}#rg.touch #rgStat{top:12px;bottom:auto;min-width:0}#rg.touch #rgStat h3{display:none}#rg.touch.read #rgStat{visibility:hidden}}
+@media (max-height:520px){#rg.touch.on #rgStick{bottom:max(24px,env(safe-area-inset-bottom))}#rg.touch #rgStat{top:12px;bottom:auto;min-width:0}#rg.touch #rgStat h3{display:none}}
 /* the wait before the range: the page's own look, since the range's pictures and font are still on their way */
 #rgLoad{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;color:var(--fg);font:16px/1.4 var(--f);font-stretch:88%;text-shadow:none;background-color:var(--bg);background-image:radial-gradient(#0009 1.6px,transparent 2.2px),radial-gradient(90% 80% at 50% 0,#59666a,#2b3132 72%);background-size:24px 24px,100% 100%;animation:rgin .01s .2s both}
 @keyframes rgin{from{opacity:0}}
@@ -377,8 +377,20 @@ html:has(#rg:not([hidden])){overflow:hidden}
 @media (max-height:520px){#rgLoad img{width:128px;height:128px}#rgLoad{gap:6px}#rgLoad h2{font-size:26px}}
 /* a gun in each hand: a trigger for each, the left gun's rounds above the right one's on touch screens */
 #rg.two #rgBar{bottom:calc(60*var(--s))}
-#rg.touch.on.two #rgTouch{grid-template-columns:repeat(15,minmax(0,1fr))}#rg.touch.two #rgTouch button{grid-column:span 3}#rg.touch.two #rgTouch :is([data-t=left],[data-t=fire]){grid-column:span 6;height:72px}#rg.touch #rgHud2{left:auto;right:0;margin-bottom:calc(152px + 32*var(--s))}
-@media (max-height:520px){#rg.touch.on.two #rgTouch{grid-template-columns:repeat(12,minmax(0,1fr))}#rg.touch.two #rgTouch :is([data-t=left],[data-t=fire],[data-t=jump]){grid-column:span 4}#rg.touch #rgHud2{right:316px;margin-bottom:calc(32*var(--s))}#rg.touch #rgBar{bottom:calc(48*var(--s))}#rg.touch.two #rgBar{bottom:calc(80*var(--s))}}
+#rg.touch #rgHud2{left:auto;right:0;margin-bottom:calc(152px + 32*var(--s))}
+@media (max-height:520px){#rg.touch #rgHud2{right:316px;margin-bottom:calc(32*var(--s))}#rg.touch #rgBar{bottom:calc(48*var(--s))}#rg.touch.two #rgBar{bottom:calc(80*var(--s))}}
+
+@media (max-height:520px){#rg.touch #rgHud{right:calc(304px + max(12px,env(safe-area-inset-right)))}#rg.touch #rgBar{right:calc(308px + max(12px,env(safe-area-inset-right)))}#rg.touch #rgStat{left:max(12px,env(safe-area-inset-left))}}
+/* the buttons under the right thumb: round and see-through like the walking ring, in an arc about the trigger; the gaps between them still turn the view */
+#rgTouch{display:none}#rg.touch.on #rgTouch{display:block;position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:244px;height:142px;pointer-events:none;touch-action:none}
+#rg.touch #rgTouch button{position:absolute;right:var(--x);bottom:var(--y);display:grid;place-content:center;width:52px;height:52px;padding:0;border:2px solid #ffffffb0;border-radius:50%;background:#0007;color:#fff;font-size:16px;pointer-events:auto;touch-action:none}
+#rg.touch #rgTouch button:focus-visible{outline:2px solid #ffffa0;outline-offset:2px}#rg.touch #rgTouch :is(.down,[aria-pressed=true]){background:#fffd;color:#1c1c1c;text-shadow:none}
+#rgTouch span,#rgTouch svg{pointer-events:none}#rgTouch svg{display:block;width:32px;height:32px;fill:currentColor;shape-rendering:crispEdges;filter:drop-shadow(2px 2px 0 #3f3f3f)}#rgTouch :is(.down,[aria-pressed=true]) svg{filter:none}#rgTouch .f1 svg{width:48px;height:48px}#rg.touch.two #rgTouch :is([data-t=left],[data-t=fire]){font-size:13px;line-height:1.2;text-align:center}#rgTouch :is([data-t=left],.f2) svg{margin:0 auto 2px}
+#rg.touch #rgTouch :is([data-t=fire],[data-t=left]){--x:60px;--y:0px;width:84px;height:84px}#rgTouch [data-t=jump]{--x:0px;--y:0px}#rgTouch [data-t=aim]{--x:20px;--y:84px}#rgTouch [data-t=reload]{--x:152px;--y:0px}
+#rg.touch #rgTouch :is([data-t=inspect],[data-t=mode],[data-t=leave]){width:44px;height:44px}#rgTouch [data-t=inspect]{--x:84px;--y:92px}#rgTouch [data-t=mode]{--x:142px;--y:66px}
+#rg.touch #rgTouch [data-t=leave]{position:fixed;top:12px;right:max(12px,env(safe-area-inset-right));bottom:auto}
+#rg.touch:not(.two) #rgTouch [data-t=left]{display:none}#rg.touch.two #rgTouch [data-t=left]{--x:152px}#rg.two #rgTouch [data-t=mode]{--x:136px;--y:92px}#rg.two #rgTouch [data-t=reload]{--x:190px;--y:90px}#rg.two #rgTouch [data-t=inspect]{--x:82px}
+#rg.touch #rgStat{left:max(12px,env(safe-area-inset-left));right:auto}
 </style>
 </head>
 <body>
@@ -449,7 +461,7 @@ html:has(#rg:not([hidden])){overflow:hidden}
   <div id="rgStat"></div><div id="rgBar" role="status" hidden></div>
   <div id="rgHud"><img id="rgIcon" alt="" hidden><i></i><span id="rgAmmo"></span><span id="rgRes">∞</span><img id="rgMode" alt=""><span id="rgState"></span></div>
   <div id="rgHud2" hidden><img id="rgIcon2" alt="" hidden><i></i><span id="rgAmmo2"></span><span id="rgRes2">∞</span><span id="rgSide2">Left</span><span id="rgState2"></span></div>
-  <div id="rgTouch"><button type="button" data-t="leave">Leave</button><button type="button" data-t="mode">Mode</button><button type="button" data-t="inspect">Inspect</button><button type="button" data-t="reload">Reload</button><button type="button" data-t="aim" aria-pressed="false">Aim</button><button type="button" data-t="left">Left</button><button type="button" data-t="fire"><span class="f1">Fire</span><span class="f2">Right</span></button><button type="button" data-t="jump">Jump</button></div>
+  <div id="rgTouch"><button type="button" data-t="leave" aria-label="Leave range"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h8v1h-8zM1 2h8v1h-8zM1 3h2v1h-2zM12 3h1v1h-1zM1 4h2v1h-2zM12 4h2v1h-2zM1 5h2v1h-2zM12 5h3v1h-3zM1 6h2v1h-2zM5 6h10v1h-10zM1 7h2v1h-2zM5 7h11v1h-11zM1 8h2v1h-2zM5 8h11v1h-11zM1 9h2v1h-2zM5 9h10v1h-10zM1 10h2v1h-2zM12 10h3v1h-3zM1 11h2v1h-2zM12 11h2v1h-2zM1 12h2v1h-2zM12 12h1v1h-1zM1 13h8v1h-8zM1 14h8v1h-8z"/></svg></button><button type="button" data-t="mode" aria-label="Fire mode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h1v1h-1zM8 1h1v1h-1zM14 1h1v1h-1zM1 2h3v1h-3zM7 2h3v1h-3zM13 2h3v1h-3zM1 3h3v1h-3zM7 3h3v1h-3zM13 3h3v1h-3zM1 4h3v1h-3zM7 4h3v1h-3zM13 4h3v1h-3zM1 5h3v1h-3zM7 5h3v1h-3zM13 5h3v1h-3zM1 7h3v1h-3zM7 7h3v1h-3zM13 7h3v1h-3zM1 8h3v1h-3zM7 8h3v1h-3zM13 8h3v1h-3zM1 9h3v1h-3zM7 9h3v1h-3zM13 9h3v1h-3zM1 10h3v1h-3zM7 10h3v1h-3zM13 10h3v1h-3zM1 11h3v1h-3zM7 11h3v1h-3zM13 11h3v1h-3zM1 12h3v1h-3zM7 12h3v1h-3zM13 12h3v1h-3zM1 14h3v1h-3zM7 14h3v1h-3zM13 14h3v1h-3z"/></svg></button><button type="button" data-t="inspect" aria-label="Inspect the gun"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h6v1h-6zM3 4h10v1h-10zM2 5h3v1h-3zM11 5h3v1h-3zM1 6h3v1h-3zM7 6h2v1h-2zM12 6h3v1h-3zM0 7h3v1h-3zM6 7h4v1h-4zM13 7h3v1h-3zM0 8h3v1h-3zM6 8h4v1h-4zM13 8h3v1h-3zM1 9h3v1h-3zM7 9h2v1h-2zM12 9h3v1h-3zM2 10h3v1h-3zM11 10h3v1h-3zM3 11h10v1h-10zM5 12h6v1h-6z"/></svg></button><button type="button" data-t="reload" aria-label="Reload"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v1h-6zM12 1h1v1h-1zM1 2h6v1h-6zM11 2h3v1h-3zM10 3h5v1h-5zM1 4h6v1h-6zM9 4h7v1h-7zM1 5h6v1h-6zM11 5h3v1h-3zM1 6h6v1h-6zM11 6h3v1h-3zM1 7h6v1h-6zM11 7h3v1h-3zM2 8h6v1h-6zM11 8h3v1h-3zM2 9h6v1h-6zM11 9h3v1h-3zM2 10h6v1h-6zM11 10h3v1h-3zM3 11h6v1h-6zM11 11h3v1h-3zM3 12h6v1h-6zM4 13h6v1h-6z"/></svg></button><button type="button" data-t="aim" aria-label="Aim" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h2v1h-2zM7 1h2v1h-2zM4 2h8v1h-8zM3 3h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM2 4h2v1h-2zM7 4h2v1h-2zM12 4h2v1h-2zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM0 7h5v1h-5zM7 7h2v1h-2zM11 7h5v1h-5zM0 8h5v1h-5zM7 8h2v1h-2zM11 8h5v1h-5zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h2v1h-2zM7 11h2v1h-2zM12 11h2v1h-2zM3 12h2v1h-2zM7 12h2v1h-2zM11 12h2v1h-2zM4 13h8v1h-8zM7 14h2v1h-2zM7 15h2v1h-2z"/></svg></button><button type="button" data-t="left" aria-label="Fire the left gun"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h2v1h-2zM6 1h4v1h-4zM5 2h6v1h-6zM5 3h6v1h-6zM4 4h8v1h-8zM4 5h8v1h-8zM4 7h8v1h-8zM4 8h8v1h-8zM4 9h8v1h-8zM4 10h8v1h-8zM4 11h8v1h-8zM4 12h8v1h-8zM5 13h6v1h-6zM3 14h10v1h-10zM3 15h10v1h-10z"/></svg>Left</button><button type="button" data-t="fire" aria-label="Fire"><span class="f1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h2v1h-2zM6 1h4v1h-4zM5 2h6v1h-6zM5 3h6v1h-6zM4 4h8v1h-8zM4 5h8v1h-8zM4 7h8v1h-8zM4 8h8v1h-8zM4 9h8v1h-8zM4 10h8v1h-8zM4 11h8v1h-8zM4 12h8v1h-8zM5 13h6v1h-6zM3 14h10v1h-10zM3 15h10v1h-10z"/></svg></span><span class="f2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h2v1h-2zM6 1h4v1h-4zM5 2h6v1h-6zM5 3h6v1h-6zM4 4h8v1h-8zM4 5h8v1h-8zM4 7h8v1h-8zM4 8h8v1h-8zM4 9h8v1h-8zM4 10h8v1h-8zM4 11h8v1h-8zM4 12h8v1h-8zM5 13h6v1h-6zM3 14h10v1h-10zM3 15h10v1h-10z"/></svg>Right</span></button><button type="button" data-t="jump" aria-label="Jump"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v1h-2zM6 2h4v1h-4zM5 3h6v1h-6zM4 4h8v1h-8zM3 5h10v1h-10zM2 6h12v1h-12zM5 7h6v1h-6zM5 8h6v1h-6zM5 9h6v1h-6zM5 10h6v1h-6zM2 13h12v1h-12zM2 14h12v1h-12z"/></svg></button></div>
   <div id="rgStick" role="group" aria-label="Walk; push past the ring to run"><i></i></div>
   <p id="rgNote" role="status"></p>
   <div id="rgLoad" hidden><img alt=""><h2></h2><div role="progressbar" aria-label="Download" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div><p></p><div><button type="button" data-l="retry" hidden>Try again</button><button type="button" data-l="back">Back</button></div></div>
@@ -1989,10 +2001,13 @@ const RG = (() => {
 
   // ----- geometry
   const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; f(x); return c; };
+  // small pictures are enlarged first, pixel by pixel: filtering for slanted faces would smear them otherwise
+  const large = c => { const n = Math.floor(256 / Math.max(c.width, c.height)); return n < 2 ? c : canvas(c.width * n, c.height * n, x => x.drawImage(c, 0, 0, c.width * n, c.height * n)); };
   function texture(name, c, o = {}) {
+    if (o.mip) c = large(c);
     const t = tex[name] = gl.createTexture(), P = (k, v) => gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[v]); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
     P('MAG_FILTER', o.smooth ? 'LINEAR' : 'NEAREST');
-    if (o.mip) { gl.generateMipmap(gl.TEXTURE_2D); P('MIN_FILTER', o.smooth ? 'LINEAR_MIPMAP_LINEAR' : 'NEAREST_MIPMAP_LINEAR'); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); }
+    if (o.mip) { gl.generateMipmap(gl.TEXTURE_2D); P('MIN_FILTER', 'LINEAR_MIPMAP_LINEAR'); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); }
     else { P('MIN_FILTER', o.smooth ? 'LINEAR' : 'NEAREST'); P('WRAP_S', 'CLAMP_TO_EDGE'); P('WRAP_T', 'CLAMP_TO_EDGE'); }
   }
   // box with one texture per block; faces: 0 +z, 1 -z, 2 +x, 3 -x, 4 top, 5 bottom
@@ -2029,14 +2044,14 @@ const RG = (() => {
     if (z >= -6) {   // the stand
       if (y === 4) return z === -6 ? 'log' : a === 3 && (z === -4 || z === 2) ? 'lamp' : 'spruce';
       if (y < 4 && (a === X || z === Z1)) return z === -6 || z === Z1 && a === X ? 'log' : old;
-      if (z === -6 && a > 2 && y < 4) return old; if (z === -5 && a > 2 && !y) return 'counter';
+      if (z === -6 && a > 2 && y < 4) return old; if (z === -5 && a > 2 && !y) return 'plank';
       return z === 6 && !y && (a === 5 ? 'iron' : x === -4 && 'crate') || z === 6 && y === 1 && x === -5 && 'crate' || z === 5 && !y && x === 5 && 'crate' || '';
     }
     if (z === Z0) return y < 8 ? old : ''; if (a === X) return y < (line || w < -118 ? 5 : 4) || w < -122 && y < 8 ? line ? 'smooth' : old : '';
     if (w < -123) return w === -125 && y === 2 && !(x & 1) ? 'bull' : y < -123 - w ? 'bags' : '';
     return y < 2 && BULLS.some(b => b[0] === x && b[1] === z) ? y ? 'bull' : 'hay' : '';
   }
-  const skin = (n, f) => n === 'grass' ? n : 'b:' + n + (f > 3 && tex['b:' + n + 'top'] ? 'top' : '');
+  const skin = (n, f) => n === 'grass' || n === 'plank' ? n : 'b:' + n + (f > 3 && tex['b:' + n + 'top'] ? 'top' : '');
   // the faces you can see, lit the way the game does it: light level per block, softened at the corners
   function build() {
     for (let y = Y0; y <= Y1; y++) for (let z = Z0; z <= Z1; z++) for (let x = -X; x <= X; x++) cells.push(plan(x, y, z));
@@ -2049,47 +2064,49 @@ const RG = (() => {
         const c = (i, j) => { const p = [...q]; p[iu] += i; p[iv] += j; return p; }, i = s ? 1 : -1, j = t ? 1 : -1, S1 = B(...c(i, 0)), S2 = B(...c(0, j)), S3 = S1 && S2 || B(...c(i, j)); let l = lum(...q), m = 1;
         for (const [w, p] of [[S1, c(i, 0)], [S2, c(0, j)], [S3, c(i, j)]]) if (!w) { l += lum(...p); m++; }
         const p = [x - .5, y, z - .5]; p[iu] += s; p[iv] += t; if (nx + ny + nz > 0) p[k]++;
-        return [...p, nx, ny, nz, s, 1 - t, 1 - l / m * (1 - .2 * (!!S1 + !!S2 + !!S3))];
+        return n === 'lamp' ? [...p, 0, 1, 0, s, 1 - t, 0] : [...p, nx, ny, nz, s, 1 - t, 1 - l / m * (1 - .2 * (!!S1 + !!S2 + !!S3))];
       };
       const a = V(0, 0), b = V(1, 0), c = V(1, 1), e = V(0, 1), o = by[skin(n, f)] = by[skin(n, f)] || []; if (a[8] + c[8] < b[8] + e[8]) o.push(...a, ...b, ...c, ...a, ...c, ...e); else o.push(...b, ...c, ...e, ...b, ...e, ...a);
     }); }
     return Object.entries(by).map(([t, o]) => ({t, ...buffer(o)}));
   }
   // ----- two boards on the front wall: what the keys do, and the distances; 128 units to a block
-  const BD = [-4.6, 2.6], BY = 3.85, BZ = -5.44, BW = 256, BH = 358, STEPS = [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
-  const TILES = [...STEPS.map((v, i) => ({v, t: String(v), x: 10 + i % 3 * 80, y: 38 + Math.floor(i / 3) * 51, w: 76, h: 47})), {v: 0, t: 'Leave range', x: 10, y: 300, w: 236, h: 47}];
-  const KEYS = touch ? [['Drag', 'Look around'], ['Ring', 'Walk'], ['', 'Push far: run'], ['Jump', 'Over the fence'], ['Fire', 'Hold: auto'], ['Aim', 'On or off'], ['Reload', 'New magazine'], ['Mode', 'Auto, semi'], ['Inspect', 'Show gun'], ['Leave', 'Gunsmith'], ['Tap a board to', ''], ['come closer. The', ''], ['numbers move the', ''], ['dummy.', '']]
-    : [['Mouse', 'Look'], ['Left', 'Fire, press'], ['Right', 'Aim'], ['WASD', 'Walk'], ['Q, WW', 'Run'], ['Shift', 'Sneak'], ['Space', 'Jump'], ['C', 'Lie down'], ['R', 'Reload'], ['G', 'Fire mode'], ['N', 'Inspect'], ['V', 'Zoom, aiming'], ['Wheel', 'Move dummy'], ['T', 'Reset count'], ['M', 'Sound']];
-  const wood = (x, k, dark) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) x.drawImage(BASE.img[k], i * 128, j * 128, 128, 128); if (dark) { x.fillStyle = dark; x.fillRect(0, 0, BW, BH); } };
-  function board(name, f) { const c = canvas(512, 512, x => { x.scale(2, 512 / BH); x.font = '16px MCRange'; x.textBaseline = 'alphabetic'; f(x); }); if (tex[name]) gl.deleteTexture(tex[name]); texture(name, c, {mip: 1, smooth: 1}); }
-  const KEYS2 = () => KEYS.flatMap(k => touch ? k[0] === 'Fire' ? [['Left', 'Left gun'], ['Right', 'Right gun']] : k[0] === 'Aim' ? [['Aim', 'Right gun only']] : [k] : k[0] === 'Left' ? [['Left', 'Fire left gun']] : k[0] === 'Right' ? [['Right', 'Fire right gun']] : k[0] === 'V' ? [['V', 'Hold: aim right']] : [k]);
-  const drawKeys = () => board('bd0', x => { wood(x, 'plank', '#ffe9b859'); x.fillStyle = '#000'; x.textAlign = 'center'; x.fillText('Controls', 128, 25); x.textAlign = 'left'; (S && S.two ? KEYS2() : KEYS).forEach(([k, v], i) => { x.fillStyle = '#6a0000'; x.fillText(k, 14, 48 + i * 20.6); x.fillStyle = '#000'; x.fillText(v, touch ? 100 : 92, 48 + i * 20.6); }); });
+  const BD = [{x: -4.35, y: 1.053 + (touch ? 274 : 328) / 128, w: 224, h: touch ? 274 : 328}, {x: 2.6, y: 1.053 + 164 / 128, w: 192, h: 164}], BZ = -5.44, STEPS = [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
+  const TILES = [{d: -1, t: '-', x: 8, y: 92, w: 84, h: 62}, {d: 1, t: '+', x: 100, y: 92, w: 84, h: 62}];
+  const next = d => (d > 0 ? STEPS.find(v => v > SIM.range) : STEPS.filter(v => v < SIM.range).pop()) || SIM.range;
+  const KEYS = touch ? [['Drag', 'Look around'], ['Ring', 'Walk'], ['', 'Push far: run'], ['*jump', 'Jump'], ['*fire', 'Fire, or hold'], ['', 'Drag: steer'], ['*aim', 'Aim'], ['*reload', 'Reload'], ['*mode', 'Auto or semi'], ['*inspect', 'Show the gun'], ['*leave', 'Leave'], ['Shoot - or + to', ''], ['move the dummy.', '']]
+    : [['Mouse', 'Look'], ['Left', 'Fire, press'], ['Right', 'Aim'], ['WASD', 'Walk'], ['Q, WW', 'Run'], ['Shift', 'Sneak'], ['Space', 'Jump'], ['C', 'Lie down'], ['R', 'Reload'], ['G', 'Fire mode'], ['N', 'Inspect'], ['V', 'Zoom, aiming'], ['Wheel', 'Move dummy'], ['T', 'Reset count'], ['M', 'Sound'], ['Esc x2', 'Leave']];
+  const wood = (x, k, dark) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) x.drawImage(BASE.img[k], i * 128, j * 128, 128, 128); if (dark) { x.fillStyle = dark; x.fillRect(0, 0, 256, 384); } };
+  function board(name, f) { const b = BD[+name[2]], c = canvas(1024, 1024, x => { x.scale(1024 / b.w, 1024 / b.h); x.font = '16px MCRange'; x.textBaseline = 'alphabetic'; f(x); }); if (tex[name]) gl.deleteTexture(tex[name]); texture(name, c, {mip: 1, smooth: 1}); }
+  const KEYS2 = () => KEYS.flatMap(k => touch ? k[0] === '*fire' ? [['Left', 'Left gun'], ['Right', 'Right gun']] : k[0] === '*aim' ? [['*aim', 'Aim right gun']] : [k] : k[0] === 'Left' ? [['Left', 'Fire left gun']] : k[0] === 'Right' ? [['Right', 'Fire right gun']] : k[0] === 'V' ? [['V', 'Hold: aim right']] : [k]);
+  const drawKeys = () => board('bd0', x => { wood(x, 'plank', '#ffe9b859'); x.fillStyle = '#000'; x.textAlign = 'center'; x.fillText('Controls', 112, 22); const list = S && S.two ? KEYS2() : KEYS, wide = i => Math.max(...list.filter(q => q[1]).map(q => i === 0 && q[0][0] === '*' ? 16 : x.measureText(q[i]).width)), a = wide(0), at = Math.max(6, (224 - a - 10 - wide(1)) / 2) + a, gap = Math.min(18, (BD[0].h - 58) / (list.length - 1));
+    list.forEach(([k, v], i) => { const y = 44 + i * gap; x.fillStyle = '#6a0000'; if (!v) { x.textAlign = 'center'; x.fillText(k, 112, y); return; } if (k[0] === '*') { x.save(); x.translate(at - 16, y - 14); x.fill(new Path2D($('rgTouch').querySelector(`[data-t=${k.slice(1)}] path`).getAttribute('d'))); x.restore(); } else { x.textAlign = 'right'; x.fillText(k, at, y); } x.textAlign = 'left'; x.fillStyle = '#000'; x.fillText(v, at + 10, y); }); });
   let drawn = '';
-  function drawSteps() {   // the chosen distance is lit, the one you look at has a white edge
+  function drawSteps() {   // the one you look at has a white edge; at either end the button goes dim
     const key = SIM.range + ' ' + (S && S.over ? S.over.t : ''); if (key === drawn) return; drawn = key;
-    board('bd1', x => { wood(x, 'plank', '#ffe9b859'); x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText('Distance: ' + SIM.range + ' m', 128, 25);
-      for (const b of TILES) { const on = b.v === SIM.range, over = S && S.over === b; x.fillStyle = over ? '#fff' : '#2b1d0e'; x.fillRect(b.x, b.y, b.w, b.h); x.drawImage(BASE.img['b:spruce'], 0, 0, 16, Math.min(16, 16 * b.h / b.w * 1.6), b.x + 3, b.y + 3, b.w - 6, b.h - 6); x.fillStyle = on ? '#000a' : '#0005'; x.fillRect(b.x + 3, b.y + 3, b.w - 6, b.h - 6); x.fillStyle = on ? '#ffff55' : '#fff'; x.fillText(b.t, b.x + b.w / 2 + 1, b.y + b.h / 2 + 7); } });
+    board('bd1', x => {
+      const plate = (b, edge, dark) => { x.fillStyle = edge; x.fillRect(b.x, b.y, b.w, b.h); x.drawImage(BASE.img['b:spruce'], 0, 0, 16, Math.min(16, 16 * b.h / b.w), b.x + 3, b.y + 3, b.w - 6, b.h - 6); x.fillStyle = dark; x.fillRect(b.x + 3, b.y + 3, b.w - 6, b.h - 6); };
+      wood(x, 'plank', '#ffe9b859'); x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText('Distance', 97, 24);
+      plate({x: 8, y: 36, w: 176, h: 50}, '#2b1d0e', '#0005'); x.fillStyle = '#fff'; x.font = '40px MCRange'; x.fillText(SIM.range + ' m', 98, 76); x.font = '16px MCRange';
+      for (const b of TILES) {
+        plate(b, S && S.over === b ? '#fff' : '#2b1d0e', '#0005'); const cx = b.x + b.w / 2, cy = b.y + b.h / 2; x.fillStyle = next(b.d) === SIM.range ? '#fff4' : '#fff';
+        x.fillRect(cx - 15, cy - 3, 30, 6); if (b.d > 0) { x.fillRect(cx - 3, cy - 15, 6, 12); x.fillRect(cx - 3, cy + 3, 6, 12); }
+      }
+    });
   }
   // the sign under the crosshair, or under the pointer while the mouse is free
   function spot(sx, sy) {   // where that ray meets the front wall
     if (!S || !cam || S.pos[2] < BZ + .3) return null; const {f, r, u} = basis(), a = sx == null ? 0 : (sx / cam.W * 2 - 1) * cam.t * cam.W / cam.H, b = sx == null ? 0 : (1 - sy / cam.H * 2) * cam.t, d = f.map((v, i) => v + r[i] * a + u[i] * b); if (d[2] > -.05) return null;
     const o = [S.pos[0], eye(), S.pos[2]], k = (BZ - o[2]) / d[2]; return {x: o[0] + d[0] * k, y: o[1] + d[1] * k, free: () => !ray(o, d.map(v => v * k))};
   }
-  function pick(sx, sy) { const p = spot(sx, sy), x = p && (p.x - BD[1]) * 128, y = p && (BY - p.y) * 128, hit = p && TILES.find(q => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h); return hit && p.free() ? hit : null; }
-  // phones: looking at a board brings it closer and lowers the gun, so that the signs are large enough for a finger
-  const boardAt = (sx, sy, m = 0) => { const p = spot(sx, sy); return p && p.y > BY - BH / 128 - m && p.y < BY + m ? BD.findIndex(b => p.x > b - m && p.x < b + 2 + m) : -1; };
-  function turn(x, y, z) { const dx = x - S.pos[0], dz = z - S.pos[2], w = Math.atan2(-dx, -dz) / D2; S.turn = [w + 360 * Math.round((S.yaw - w) / 360), Math.atan2(y - eye(), Math.hypot(dx, dz)) / D2]; }
-  const toDummy = () => turn(0, 1.1, aim0());
-  function tap(e) {   // a board far off comes closer first, then its signs work; anywhere else goes back to the dummy
-    if ((S.read || 0) < .5) { const i = boardAt(e.clientX, e.clientY); if (i >= 0) turn(BD[i] + 1, BY - BH / 256, BZ); return; }
-    const b = pick(e.clientX, e.clientY); if (b) press(b); if (S && (b || boardAt(e.clientX, e.clientY) < 0)) toDummy();
-  }
+  function pick(sx, sy) { const p = spot(sx, sy), x = p && (p.x - BD[1].x) * 128, y = p && (BD[1].y - p.y) * 128, hit = p && TILES.find(q => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h); return hit && p.free() ? hit : null; }
   // phones: the range is played sideways; where the browser cannot turn the page itself (iPhone), it asks for it
   const phone = touch && Math.min(screen.width, screen.height) < 600, tall = () => phone && innerHeight > innerWidth;
   function wide() { if (!phone || !root.requestFullscreen) return; const p = document.fullscreenElement ? Promise.resolve() : root.requestFullscreen({navigationUI: 'hide'}); Promise.resolve(p).then(() => screen.orientation.lock('landscape')).catch(() => {}); }
+  const VP = document.querySelector('meta[name=viewport]'), VP0 = VP.content, notch = on => { VP.content = VP0 + (on ? ',viewport-fit=cover' : ''); };
   function upright() { const v = tall(); root.classList.toggle('tall', v); if (!S || !S.ready) return; if (v && S.run) pause(); else if (!v && !S.run && S.asked) start(); S.asked = v; }
   const free = () => !touch && !noLock && !document.pointerLockElement, under = e => free() ? pick(e.clientX, e.clientY) : pick();
-  function press(b) { play('ui', .5); if (!b.v) close(); else setRange(b.v); }
+  function press(b) { play('ui', .5); setRange(next(b.d)); S.rep = {b, t: clock() + .4}; }
   function init() {
     if (gl) return true; gl = cv.getContext('webgl', {antialias: true, alpha: false, stencil: true}); if (!gl) return false;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram(), I = BASE.img;
@@ -2110,26 +2127,17 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     for (const k in I) if (k.startsWith('b:')) texture(k, I[k], {mip: k !== 'b:plate'});
     for (const k in I) if (k.startsWith('f:')) texture(k, I[k], {smooth: 1}); texture('white', canvas(1, 1, x => { x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1); }));
     // the range, a sign every 10 blocks, the game's cloud map
-    const pl = [], sign = m => canvas(64, 32, x => { for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) x.drawImage(I.plank, i * 16, j * 16); x.fillStyle = '#000'; x.font = '16px MCRange'; x.textAlign = 'center'; x.fillText(m + ' m', 32, 22); });
-    const px16 = (base, f) => canvas(16, 16, x => { for (let i = 0; i < 256; i++) { const u = i % 16, v = i >> 4, n = (Math.imul(i + 7, 0x5bd1e995) >>> 13) % 9 - 4, k = f(u, v) + n; x.fillStyle = `rgb(${base.map(c => clamp(c + k, 0, 255) | 0)})`; x.fillRect(u, v, 1, 1); } });
-    texture('steel', px16([72, 80, 83], () => 0), {mip: 1}); texture('kick', px16([91, 99, 58], (u, v) => v % 4 === 0 ? 16 : v % 4 === 3 ? -20 : 0), {mip: 1}); texture('timber', px16([128, 94, 58], (u, v) => [8, -4, 3, -14][v % 4] + (u === 5 && v % 8 === 2 ? -26 : 0)), {mip: 1});
-    const timber = (u, v) => [8, -4, 3, -14][v % 4] + (u === 5 && v % 8 === 2 ? -26 : 0), paint = f => canvas(16, 16, x => { for (let i = 0; i < 256; i++) { const u = i % 16, v = i >> 4, [c, k] = f(u, v), n = k + (Math.imul(i + 7, 0x5bd1e995) >>> 13) % 9 - 4; x.fillStyle = `rgb(${c.map(q => clamp(q + n, 0, 255) | 0)})`; x.fillRect(u, v, 1, 1); } }), WOOD = [128, 94, 58], STEEL = [72, 80, 83], OLIVE = [91, 99, 58];
-    texture('b:countertop', paint((u, v) => [WOOD, timber(u, v)]), {mip: 1});
-    texture('b:counter', paint((u, v) => v < 3 ? [WOOD, [14, 0, -16][v]] : v === 3 ? [STEEL, -38] : u < 1 || u > 14 || v > 13 || v === 4 ? [STEEL, v === 4 || !u ? 10 : -6] : u === 1 || v === 5 ? [OLIVE, -34] : u === 14 || v === 13 ? [OLIVE, 14] : (u === 3 || u === 12) && (v === 7 || v === 11) ? [STEEL, 34] : [OLIVE, v === 9 ? -20 : v === 10 ? 12 : 0]), {mip: 1});
+    const pl = [], sign = m => canvas(256, 128, x => { x.scale(4, 4); for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) x.drawImage(I.plank, i * 16, j * 16); x.fillStyle = '#000'; x.font = '16px MCRange'; x.textAlign = 'center'; x.fillText(m + ' m', 32, 22); });
     world = build(); geo.plateUp = buffer(BASE.plate.up); geo.plateBase = buffer(BASE.plate.base);
     for (let m = 10; m <= 120; m += 10) {
-      texture('n' + m, sign(m), {mip: 1, smooth: 0});
+      texture('n' + m, sign(m), {mip: 1});
       for (const s of [-1, 1]) { box(pl, [s * 4 - .04, 0, ZL - m - .08], [s * 4 + .04, .55, ZL - m]); box(pl, [s * 4 - .5, .55, ZL - m - .08], [s * 4 + .5, 1.05, ZL - m], null, f => f); }
       world.push({t: 'n' + m, ...made(o => { for (const s of [-1, 1]) box(o, [s * 4 - .5, .55, ZL - m - .08], [s * 4 + .5, 1.05, ZL - m], () => [0, 0, 1, 1], f => !f); })});
     }
-    for (const [i, x] of BD.entries()) { const a = [x, BY - BH / 128, BZ - .06], b = [x + 2, BY, BZ]; box(pl, a, b, null, f => f); world.push({t: 'bd' + i, ...made(o => box(o, a, b, () => [0, 0, 1, 1], f => !f))}); }
-    // the rail in the doorway: steel posts on bolted feet, a kick plate, two tubes, and a timber to lean on; all on the 1/16 grid of the blocks
-    const p = 1 / 16, st = [], kp = [], tb = [], posts = [-2.5 + p, -.8125, .8125, 2.5 - p];
-    for (const x of posts) { box(st, [x - p, 0, FZ - p], [x + p, .875, FZ + p]); box(st, [x - 1.5 * p, .8125, FZ - 1.5 * p], [x + 1.5 * p, .875, FZ + 1.5 * p]); if (Math.abs(x) < 2) { box(st, [x - 2.5 * p, 0, FZ - 2.5 * p], [x + 2.5 * p, .5 * p, FZ + 2.5 * p]); for (const a of [-1, 1]) for (const c of [-1, 1]) box(st, [x + a * 1.75 * p - .3 * p, .5 * p, FZ + c * 1.75 * p - .3 * p], [x + a * 1.75 * p + .3 * p, p, FZ + c * 1.75 * p + .3 * p]); } }
-    for (const y of [.4375, .65625]) box(st, [-2.5, y, FZ - .4 * p], [2.5, y + .8 * p, FZ + .4 * p]);
-    for (let i = 0; i < 3; i++) box(kp, [posts[i] + p, .0625, FZ - .4 * p], [posts[i + 1] - p, .25, FZ + .4 * p]);
-    box(tb, [-2.5, .875, FZ - 2 * p], [2.5, 1, FZ + 2 * p]);
-    world.push({t: 'steel', ...buffer(st)}, {t: 'kick', ...buffer(kp)}, {t: 'timber', ...buffer(tb)});
+    for (const [i, {x, y, w, h}] of BD.entries()) { const a = [x, y - h / 128, BZ - .06], b = [x + w / 128, y, BZ]; box(pl, a, b, null, f => f); world.push({t: 'bd' + i, ...made(o => box(o, a, b, () => [0, 0, 1, 1], f => !f))}); }
+    // the oak fence in the doorway, in the measures of the game: a post 4/16 thick in every block, two rails 2/16 thick
+    for (let x = -2; x < 3; x++) box(pl, [x - .125, 0, FZ - .125], [x + .125, 1, FZ + .125]);
+    for (const y of [.375, .75]) box(pl, [-2.5, y, FZ - .0625], [2.5, y + .1875, FZ + .0625]);
     world.push({t: 'plank', ...buffer(pl)}); drawKeys();
     const px = canvas(256, 256, x => x.drawImage(I.clouds, 0, 0)).getContext('2d').getImageData(0, 0, 256, 256).data, on = (i, j) => px[((j & 255) * 256 + (i & 255)) * 4 + 3] > 9;
     geo.clouds = made(o => { for (let i = -28; i < 28; i++) for (let j = -28; j < 28; j++) if (on(i, j)) box(o, [i * 12, 124, j * 12], [i * 12 + 12, 128, j * 12 + 12], () => [0, 0, 1, 1], f => f === 5 || f < 4 && !on(i + (f === 2) - (f === 3), j + (f === 0) - (f === 1))); });
@@ -2156,7 +2164,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     opener = btn; const g = GUN_BY_ID[SIM.gun]; audio();
     S = {g, pos: [0, 0, 0], vy: 0, yaw: 0, pitch: 0, ads: 0, keys: {}, joy: null, want: false, spr: false, spT: 0, tapW: -9, mv: [], w0: 0, down: false, click: -9, left: 0, next: 0, chargeAt: null, rl: null, heat: 0, heatT: 0, hot: 0, kick: 0, walk: 0, bob: 0, curve: null, run: false, stance: 'stand', zoomI: 0, shots: [], parts: [], holes: [], nums: [], wait: [], late: [], sq: [], flash: 0, mdl: null, R: null, main: [], shotT: -9, dm: {a: 0, sh: 0, tick: -1}, pl: PLATES.map(([x, z]) => ({x, z, rot: 0, up: 0})), rand: rng(Date.now() & 0xffffffff)};
     setMode(); S.ammo = S.b.mag; S.btn = [false, false, false]; S.low = S.up = 0; S.side = false; S.two = S.b.dual; if (S.two) { S.off = {}; for (const k of HAND) S.off[k] = Array.isArray(S[k]) ? [] : S[k]; } root.classList.toggle('two', S.two); $('rgHud2').hidden = !S.two; clear();
-    root.hidden = false; upright(); wide(); for (const e of document.querySelectorAll('body>.top,body>main')) e.inert = true; gui();
+    root.hidden = false; notch(true); upright(); wide(); for (const e of document.querySelectorAll('body>.top,body>main')) e.inert = true; gui();
     aimAt(); pause(); say(''); waiting(g); const me = S, miss = [];
     const gun = Promise.all([V3.model(g.id, SIM.att).then(m => { me.m = m; }, () => miss.push('The 3D model of this gun did not load.')), gunFile(g.id).then(r => { me.r = r; }, () => miss.push('The sounds and animations of this gun did not load.'))]);
     try { await files(); } catch (e) { if (S === me) failed(e.message); return; }
@@ -2189,7 +2197,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
   const eye = () => S.eyeY + S.pos[1];
   function aimAt() { S.pos = [0, 0, 0]; S.eyeY = 1.62; S.yaw = 0; S.pitch = Math.atan2(1.1 - 1.62, -aim0()) / D2; S.curve = null; }
   function setRange(v) { v = clamp(Math.round(v), 1, 120); if (v === SIM.range) return; SIM.range = v; S.holes = []; clear(); if (S.pos[2] < aim0() + .8) { S.pos = [0, 0, 0]; S.vy = 0; } if (S.ready) drawSteps(); }
-  function pause() { if (!S) return; S.run = false; each(() => { S.down = false; S.click = -9; }); S.btn = [false, false, false]; S.keys = {}; S.joy = null; S.want = S.hop = false; S.rmb = false; stick(); root.classList.remove('on'); if (S.ready) say(touch ? 'Tap to go on' : ''); if (document.pointerLockElement) document.exitPointerLock(); cancelAnimationFrame(raf); raf = 0; draw(); }
+  function pause() { if (!S) return; S.run = false; for (const b of $('rgTouch').children) { b.classList.remove('down'); b.at = null; if (b.dataset.t === 'aim') b.setAttribute('aria-pressed', false); } each(() => { S.down = false; S.click = -9; }); S.btn = [false, false, false]; S.keys = {}; S.joy = null; S.want = S.hop = false; S.rmb = false; S.rep = null; stick(); root.classList.remove('on'); if (S.ready) say(touch ? 'Tap to go on' : ''); if (document.pointerLockElement) document.exitPointerLock(); cancelAnimationFrame(raf); raf = 0; draw(); }
   // the mouse is held by the browser; where a click cannot get it (some embedded windows), it turns the view inside the window instead
   let noLock = false, freed = -9; const locked = v => { noLock = v; root.classList.toggle('nolock', v); };
   const grab = click => { if (touch) return; const no = () => { if (S && S.run && click && clock() - freed > 2) { locked(true); say(''); } }; if (!cv.requestPointerLock) return no(); try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(no); } catch (e) { no(); } };
@@ -2201,7 +2209,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     for (const p of S.pl) if (p.up) p.up += gone;
     S.run = true; last = now; cv.focus({preventScroll: true}); say(touch || noLock ? '' : 'Click to turn the view with the mouse'); grab(click); if (!raf) raf = requestAnimationFrame(frame);
   }
-  function close() { if (!S) return; cancelAnimationFrame(raf); raf = 0; if (document.pointerLockElement) document.exitPointerLock(); if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {}); S = null; $('rgNums').textContent = ''; say(''); root.classList.remove('on'); root.hidden = true; for (const e of document.querySelectorAll('[inert]')) e.inert = false; renderGunOpts(); updateSim(); if (opener && opener.isConnected) opener.focus(); }
+  function close() { if (!S) return; cancelAnimationFrame(raf); raf = 0; if (document.pointerLockElement) document.exitPointerLock(); if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {}); S = null; $('rgNums').textContent = ''; say(''); root.classList.remove('on'); root.hidden = true; notch(false); for (const e of document.querySelectorAll('[inert]')) e.inert = false; renderGunOpts(); updateSim(); if (opener && opener.isConnected) opener.focus(); }
 
   // ----- gun animation: the pack's own keyframes, layered as TaCZ does (idle, bolt held open, one main clip, recoil on top)
   const KIND = {p: 0, r: 1, s: 2}, REST = [[0, 0, 0], [0, 0, 0, 1], [1, 1, 1]];
@@ -2307,7 +2315,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     const n = Math.floor(1 + clamp(v / 4, 0, 10)); for (let i = 0; i < n; i++) bit([(Math.random() - .5) * .6, .4 + Math.random() * 1.2, aim0() + (Math.random() - .5) * .6], 'straw' + (Math.random() < .5 ? 0 : 1), .12 + Math.random() * .08, 1.4, 1 + Math.random() * .6);
   }
   const bit = (p, t, s, v, life, g = 9) => { if (S.parts.length > 200) S.parts.shift(); S.parts.push({p: [...p], v: [(Math.random() - .5) * v, Math.random() * v, (Math.random() - .5) * v], t, s, g, end: clock() + life, life}); };
-  const FOOT = {gravel: 'gravel', bags: 'sand', counter: 'wood', spruce: 'wood', log: 'wood', crate: 'wood', grass: 'step', hay: 'step', bull: 'step'}, foot = b => FOOT[b] || 'stone';
+  const FOOT = {gravel: 'gravel', bags: 'sand', plank: 'wood', spruce: 'wood', log: 'wood', crate: 'wood', grass: 'step', hay: 'step', bull: 'step'}, foot = b => FOOT[b] || 'stone';
   const crumbs = (p, b) => { const t = b === 'grass' ? 'dirt' : skin(b, 0); for (let i = 0; i < 6; i++) bit(p, t, .06 + Math.random() * .06, 2.4, .4 + Math.random() * .5, 14); };
   function boom(p, r) { play(any('boom', 2), 1, .7 + Math.random() * .2); const n = r > 2 ? 30 : 1, now = clock(); for (let i = 0; i < n; i++) { const q = n > 1 ? p.map((v, k) => v + (Math.random() - Math.random()) * r * .8 + (k === 1 ? .5 : 0)) : p, w = .6 + Math.random() * .4, d = n > 1 ? Math.random() * .4 : 0; S.parts.push({p: q, v: [0, 0, 0], t: 'boom', s: 4, g: 0, from: now + d, end: now + d + .4, life: .4, c: [w, w, w, 1]}); } }
   function mark(head) { S.mk = {t: clock(), head: head || S.mk && S.mk.head && clock() - S.mk.t < .05}; }
@@ -2340,7 +2348,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     toast('This gun has no inspect animation');
   }
   function nextMode() { const m = S.g.modes || []; if (m.length < 2) return; SIM.mode = m[(m.indexOf(SIM.mode) + 1) % m.length]; setMode(); S.left = 0; gunSnd('dry', .8); hud(true); }
-  const trigger = on => { if (!S) return; S.down = on; if (!on) return; S.turn = null; S.click = clock();
+  const trigger = on => { if (!S) return; S.down = on; if (!on) return; S.click = clock();
     if (S.rl && S.rl.one && S.ammo > 0) { S.rl = null; S.sq = []; S.main = []; const l = queue('reload_end', S.click); S.next = Math.max(S.next, S.click + ((S.R.shell || {}).ending || l * .6)); }   // firing stops a round-by-round reload
     if (S.ammo <= 0 && !inv0() && !S.rl) { gunSnd('dry', .8); reload(S.click); } };
 
@@ -2372,7 +2380,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     S.kick *= Math.exp(-dt * 13);
   }
   function step(now, dt) {
-    if (S.rmb) each(endInspect); if (S.two) { S.low = clamp(S.low + (S.rmb ? 5 : -5) * dt, 0, 1); S.up = clamp(S.up + (S.spr ? 3 : -4) * dt, 0, 1); } if (touch) S.read = clamp((S.read || 0) + (S.ads <= 0 && !S.rmb && boardAt(null, null, .4) >= 0 ? 1 : -1) * dt / .18, 0, 1); root.classList.toggle('read', S.read > .5); if (S.turn) { const k = 1 - Math.exp(-dt * 16), a = S.turn[0] - S.yaw, b = S.turn[1] - S.pitch; S.yaw += a * k; S.pitch += b * k; if (Math.hypot(a, b) < .2) S.turn = null; } S.over = S.ads > .5 ? null : free() && S.at ? pick(...S.at) : touch ? null : pick(); drawSteps();
+    if (S.rmb) each(endInspect); if (S.two) { S.low = clamp(S.low + (S.rmb ? 5 : -5) * dt, 0, 1); S.up = clamp(S.up + (S.spr ? 3 : -4) * dt, 0, 1); } S.over = S.ads > .5 ? null : free() && S.at ? pick(...S.at) : pick(); if (S.rep) { if (S.over !== S.rep.b) S.rep = null; else if (now >= S.rep.t) { S.rep.t = now + .14; setRange(next(S.rep.b.d)); } } drawSteps();
     const b = S.b, k = S.keys, g = S.g, mv = g.move || {};
     // stance, in TaCZ's order: aiming, prone, sneaking, moving, standing
     const wantAim = S.rmb && !S.rl; S.ads = clamp(S.ads + (wantAim ? 1 : -1) * dt / Math.max(.05, b.ads), 0, 1);
@@ -2407,10 +2415,10 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
   const rgb = h => { const v = parseInt(String(h || '#ffffff').replace(/^#|^0x/i, '').slice(-6), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255].map(c => c / 255); };
   let cam = null;
   function draw() {
-    if (!S || !gl) return; const now = S.run ? last : S.began ? last : clock(), W = root.clientWidth, H = root.clientHeight, k = Math.min(2, devicePixelRatio || 1); if (!W || !H) return;
+    if (!S || !gl) return; const now = S.run ? last : S.began ? last : clock(), W = root.clientWidth, H = root.clientHeight, k = Math.min(devicePixelRatio || 1, clamp(Math.sqrt(3e6 / (W * H || 1)), 2, 3)); if (!W || !H) return;
     if (cv.width !== Math.round(W * k) || cv.height !== Math.round(H * k)) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); }
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(...FOG, 1); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
-    const e = ease(S.ads), asp = W / H, tall = asp < 1 ? Math.min(1.7, .78 / asp) : 1, zoom = mix(1, (S.zooms || [1.2])[S.zoomI] || 1.2, e) * mix(1, asp < 1 ? 2.8 : 2.4, ease(S.read || 0)), t = Math.tan(35 * D2) * tall / zoom, {f, r, u} = basis(), o = [S.pos[0], eye(), S.pos[2]], sk = S.mdl && skeleton(now, e);
+    const e = ease(S.ads), asp = W / H, tall = asp < 1 ? Math.min(1.7, .78 / asp) : 1, zoom = mix(1, (S.zooms || [1.2])[S.zoomI] || 1.2, e), t = Math.tan(35 * D2) * tall / zoom, {f, r, u} = basis(), o = [S.pos[0], eye(), S.pos[2]], sk = S.mdl && skeleton(now, e);
     // walking bob and the camera bone of the gun's clips turn the whole view, as in the game
     const g = S.bob, w = S.walk * Math.PI, bob = mul(move(Math.sin(w) * g * .5, -Math.abs(Math.cos(w) * g), 0), mul(rotZ(Math.sin(w) * g * 3), rotX(Math.abs(Math.cos(w - .2) * g) * 5))), sway = sk && sk.cam ? mul(bob, sk.cam) : bob;
     const P = persp(t, asp, .05, 600), Vr = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, 0, 0, 0, 1], V = mul(sway, mul(Vr, move(-o[0], -o[1], -o[2])));
@@ -2437,7 +2445,7 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
     const c = p.map((x, j) => x - d[j] * l / 2 + (r[j] * m[0] + u[j] * m[1]) * z), wd = .012 * Math.max(1, away / 3.5), q = [-d[2], 0, d[0]], qx = [d[1] * q[2], d[2] * q[0] - d[0] * q[2], -d[1] * q[0]]; put(geo.cube, 'white', [q[0] * wd, 0, q[2] * wd, 0, qx[0] * wd, qx[1] * wd, qx[2] * wd, 0, d[0] * l, d[1] * l, d[2] * l, 0, ...c, 1], 2, S.trc || (S.trc = [...rgb(S.R && S.R.tracer).map(c => c * 179 / 255), 1]));
   }
   function gun(now, e, asp, tall, sk, sway) {
-    const fv = mix(70, (S.fovs && S.fovs[Math.min(S.zoomI, S.fovs.length - 1)]) || S.fov, e), hip = 1 - e, tg = Math.tan(fv / 2 * D2) * tall, kb = S.kick * clamp(.5 + S.b.recoilV, .5, 2.2), rl = S.rl && S.rl.dip ? Math.sin(Math.PI * clamp((now - S.rl.a) / (S.rl.b - S.rl.a), 0, 1)) ** .6 : ease(S.read || 0) * 1.6;
+    const fv = mix(70, (S.fovs && S.fovs[Math.min(S.zoomI, S.fovs.length - 1)]) || S.fov, e), hip = 1 - e, tg = Math.tan(fv / 2 * D2) * tall, kb = S.kick * clamp(.5 + S.b.recoilV, .5, 2.2), rl = S.rl && S.rl.dip ? Math.sin(Math.PI * clamp((now - S.rl.a) / (S.rl.b - S.rl.a), 0, 1)) ** .6 : 0;
     if (!S.two || S.side) gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(loc.P, false, persp(tg, asp, .3, 400)); gl.uniformMatrix4fv(loc.V, false, ID); tint(WHITE);
     const kt = clamp((now - S.shotT) / .3, 0, 1), kk = (1 - kt) ** 3, shake = mul(move(Math.sin(S.nShot * 2.4) * .08 * kk * hip, .1 * kk * hip - rl * 7, kb * mix(.9, .45, e)), mul(rotX(kb * mix(1.5, .25, e) - rl * 34), rotZ(rl * 16)));
     const pose = S.idle.map((v, i) => mix(v, S.aim[i], e)), sw = [...sway]; for (const i of [12, 13, 14]) sw[i] *= 16 * hip; const lo = S.side ? S.low : 0, up = S.two ? ease(S.up) * hip : 0, st = S.walk * Math.PI + (S.side ? Math.PI : 0), hold = S.two ? mul(move(S.side ? -9.28 : 4.48 * hip, -13.1 * lo - up * (1 + Math.abs(Math.sin(st)) * .8), 2.6 * lo - up * 1.5), mul(rotX(-24 * lo), rotZ(-8 * lo))) : ID, raise = up ? mul(move(3, -10, -12), mul(mul(rotX(up * (62 + 3 * Math.sin(st))), rotZ(up * (S.side ? -4 : 4))), move(-3, 10, 12))) : ID, head = mul(mul(hip > 0 ? sw : ID, mul(hold, mul(raise, shake))), pose);
@@ -2496,14 +2504,15 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
   function frame() { raf = 0; if (!S || !S.run) return; const now = clock(), dt = Math.min(.05, now - last); last = now; step(now, dt); draw(); if (S && S.run) raf = requestAnimationFrame(frame); }
 
   // ----- input
-  const look = (x, y, k = .11) => { const s = k / Math.sqrt(S.ads > .5 && S.zooms ? S.zooms[S.zoomI] : 1 + 3 * (S.read || 0)); S.yaw -= x * s; S.pitch = clamp(S.pitch - y * s, -89, 89); };
+  const look = (x, y, k = .11) => { const s = k / Math.sqrt(S.ads > .5 && S.zooms ? S.zooms[S.zoomI] : 1); S.yaw -= x * s; S.pitch = clamp(S.pitch - y * s, -89, 89); };
   const nextZoom = () => { const z = S.zooms || []; if (z.length > 1) { S.zoomI = (S.zoomI + 1) % z.length; gunSnd('dry', .5); } };
   const wheel = e => { if (!S || !S.run) return; e.preventDefault(); const d = e.deltaY < 0 ? 1 : -1; if (S.ads > .5) nextZoom(); else setRange(SIM.range + d * (SIM.range >= 30 ? 5 : SIM.range + d < 5 ? 1 : 2)); };
   cv.addEventListener('wheel', wheel, {passive: false}); cv.addEventListener('contextmenu', e => e.preventDefault());
-  cv.addEventListener('mousedown', e => { if (!S || touch) return; e.preventDefault(); if (S.failed) return close(); if (!S.ready) return; const b = e.button === 0 && S.ads < .5 && under(e); if (b && !b.v) return press(b); if (!S.run) { if (b) press(b); return start(true); } if (free()) { grab(true); if (b) press(b); return; } if (b) press(b); else if (e.button !== 1) mouse(e.button, true); });
+  cv.addEventListener('mousedown', e => { if (!S || touch) return; e.preventDefault(); if (S.failed) return close(); if (!S.ready) return; const b = e.button === 0 && S.ads < .5 && under(e); if (!S.run) { if (b) press(b); return start(true); } if (free()) { grab(true); if (b) press(b); return; } if (b) press(b); else if (e.button !== 1) mouse(e.button, true); });
   addEventListener('mouseup', e => { if (!S) return; if (e.button === 2 || e.button === 0 && !touch) mouse(e.button, false); });
   document.addEventListener('mousemove', e => { if (S && !touch) S.at = [e.clientX, e.clientY]; if (S && S.run && !touch && !free()) look(e.movementX, e.movementY); });
   document.addEventListener('pointerlockchange', () => { if (S && document.pointerLockElement) { locked(false); say(''); } else if (S) { freed = clock(); if (S.run && !touch) pause(); } });
+  for (const k of ['mouseup', 'pointerup', 'pointercancel']) addEventListener(k, () => { if (S) S.rep = null; }, true);
   addEventListener('blur', () => { if (S && S.run) pause(); });
   addEventListener('keydown', e => {
     if (!S) return; if (!S.run) { if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); } return; }
@@ -2517,12 +2526,13 @@ else if(K<2.5)gl_FragColor=c;else gl_FragColor=vec4(vec3(l),.8*(1.-smoothstep(19
   const ring = $('rgStick'); let sp = null;
   function stick(x = 0, y = 0) { ring.firstElementChild.style.transform = `translate(${x}px,${y}px)`; ring.classList.toggle('far', !!(S && S.joy && S.joy[2])); if (!S || !S.joy) sp = null; }
   function steer(e) { const q = ring.getBoundingClientRect(), h = q.width / 2, x = e.clientX - q.left - h, y = e.clientY - q.top - h, d = Math.hypot(x, y), m = Math.min(1, d / h) / (d || 1); S.joy = d < h * .15 ? [0, 0, false] : [x * m, -y * m, d > h * 1.05 && -y > Math.abs(x)]; const c = Math.min(d, h) / (d || 1); stick(x * c, y * c); }
-  ring.addEventListener('pointerdown', e => { if (!S || !S.run) return; e.preventDefault(); S.turn = null; sp = e.pointerId; ring.setPointerCapture(sp); steer(e); }); ring.addEventListener('pointermove', e => { if (S && S.run && sp === e.pointerId) steer(e); });
+  ring.addEventListener('pointerdown', e => { if (!S || !S.run) return; e.preventDefault(); sp = e.pointerId; ring.setPointerCapture(sp); steer(e); }); ring.addEventListener('pointermove', e => { if (S && S.run && sp === e.pointerId) steer(e); });
   for (const k of ['pointerup', 'pointercancel']) ring.addEventListener(k, e => { if (S && sp === e.pointerId) { S.joy = null; stick(); } });
-  let tp = null; cv.addEventListener('pointerdown', e => { if (touch && S && S.failed) close(); else if (touch && S && !S.run) start(); else if (touch && S) { tp = [e.pointerId, e.clientX, e.clientY, 0]; cv.setPointerCapture(e.pointerId); } });
-  cv.addEventListener('pointermove', e => { if (tp && tp[0] === e.pointerId && S) { const x = e.clientX - tp[1], y = e.clientY - tp[2], m = tp[3] + Math.hypot(x, y); if (m > 8) S.turn = null; look(x, y, .22); tp = [e.pointerId, e.clientX, e.clientY, m]; } }); cv.addEventListener('pointerup', e => { if (tp && S && S.run && tp[3] < 8) tap(e); tp = null; }); cv.addEventListener('pointercancel', () => { tp = null; });
-  $('rgTouch').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b || !S || !S.run) return; e.preventDefault(); const k = b.dataset.t; if (k === 'fire' || k === 'left') { b.setPointerCapture(e.pointerId); pull(k === 'left' && !S.rmb, true); } else if (k === 'jump') { b.setPointerCapture(e.pointerId); S.hop = true; } else if (k === 'aim') { if (S.two) focus(!S.rmb); else S.rmb = !S.rmb; b.setAttribute('aria-pressed', S.rmb); } else if (k === 'reload') reloadKey(clock()); else if (k === 'mode') nextMode(); else if (k === 'inspect') each(() => inspect(clock())); else if (k === 'leave') close(); });
-  for (const k of ['pointerup', 'pointercancel']) $('rgTouch').addEventListener(k, e => { if (!S) return; const k = e.target.dataset.t; if (k === 'fire' || k === 'left') pull(k === 'left' && !S.rmb, false); else if (k === 'jump') S.hop = false; });
+  let tp = null; cv.addEventListener('pointerdown', e => { if (touch && S && S.failed) close(); else if (touch && S && !S.run) start(); else if (touch && S) { tp = [e.pointerId, e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener('pointermove', e => { if (tp && tp[0] === e.pointerId && S) { look(e.clientX - tp[1], e.clientY - tp[2], .22); tp = [e.pointerId, e.clientX, e.clientY]; } }); for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => { tp = null; });
+  $('rgTouch').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b || !S || !S.run) return; e.preventDefault(); b.classList.add('down'); b.setPointerCapture(e.pointerId); const k = b.dataset.t; const sign = (k === 'fire' || k === 'left') && S.ads < .5 && pick(); if (sign) press(sign); else if (k === 'fire' || k === 'left') { b.at = [e.pointerId, e.clientX, e.clientY, false]; pull(k === 'left' && !S.rmb, true); } else if (k === 'jump') S.hop = true; else if (k === 'aim') { if (S.two) focus(!S.rmb); else S.rmb = !S.rmb; b.setAttribute('aria-pressed', S.rmb); } else if (k === 'reload') reloadKey(clock()); else if (k === 'mode') nextMode(); else if (k === 'inspect') each(() => inspect(clock())); else if (k === 'leave') close(); });
+  $('rgTouch').addEventListener('pointermove', e => { const b = e.target.closest('button'), q = b && b.at; if (!q || q[0] !== e.pointerId || !S || !S.run) return; const x = e.clientX - q[1], y = e.clientY - q[2], d = Math.hypot(x, y), m = q[3] ? 1 : 1 - 5 / d; if (!q[3] && d < 5) return; look(x * m, y * m, .22); b.at = [q[0], e.clientX, e.clientY, true]; });
+  for (const k of ['pointerup', 'pointercancel']) $('rgTouch').addEventListener(k, e => { const b = e.target.closest('button'); if (b) { b.classList.remove('down'); b.at = null; } if (!S || !b) return; const k = b.dataset.t; if (k === 'fire' || k === 'left') pull(k === 'left' && !S.rmb, false); else if (k === 'jump') S.hop = false; });
   wait.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.dataset.l === 'retry' ? open(opener) : close(); });
   $('rgTurn').addEventListener('click', e => { if (e.target.closest('button')) close(); else wide(); });
   new ResizeObserver(() => { if (S) { gui(); upright(); if (!S.run) draw(); } }).observe(root); if (touch) root.classList.add('touch');
